@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lifeclient/core/theme/app_colors.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/image/custom_network_image.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/widget/button/close_icon_button.dart';
 
 /// Bir görseli Hero animasyonuyla tam ekran açar; zoom destekler.

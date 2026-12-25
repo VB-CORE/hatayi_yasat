@@ -39,7 +39,7 @@ final class ScholarshipRequestProvider extends _$ScholarshipRequestProvider
       );
     }
 
-    return FilePickerManager.platform.upload(
+    return FilePickerManager.upload(
       file,
       storage: storageService,
       root: RootStorageName.scholarship,

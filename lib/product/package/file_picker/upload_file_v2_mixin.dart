@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/file_picker/default_file_extension.dart';
 import 'package:lifeclient/product/package/file_picker/file_picker_manager.dart';
 import 'package:lifeclient/product/package/file_picker/upload_file_section_v2.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
 /// UploadFileV2Mixin is a mixin used for
 /// - picking a file using [FilePickerManager]
 /// - notifying ui the picked file using [documentFileNotifier]
 mixin UploadFileMixin on State<UploadFileSection> {
-  final ValueNotifier<PickedDocument?> _documentFileNotifier = ValueNotifier<PickedDocument?>(null);
+  final ValueNotifier<PickedDocument?> _documentFileNotifier =
+      ValueNotifier<PickedDocument?>(null);
 
-  ValueNotifier<PickedDocument?> get documentFileNotifier => _documentFileNotifier;
+  ValueNotifier<PickedDocument?> get documentFileNotifier =>
+      _documentFileNotifier;
 
   bool isFilePicked(PickedDocument? file) =>
       file != null && file.name.ext.isNotNullOrNoEmpty;
@@ -35,6 +37,6 @@ mixin UploadFileMixin on State<UploadFileSection> {
   }
 
   Future<void> showPdfFilePreview(PickedDocument fileForPreview) async {
-    await FilePickerManager.platform.preview(context, fileForPreview);
+    await FilePickerManager.preview(context, fileForPreview);
   }
 }

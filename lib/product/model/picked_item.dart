@@ -5,8 +5,8 @@ import 'package:life_shared/life_shared.dart';
 /// on mobile and web. Instances compare by identity, like `File` does; the
 /// content must not end up in an `Equatable` comparison.
 @immutable
-sealed class PickedFile {
-  const PickedFile();
+sealed class PickedItem {
+  const PickedItem();
 
   int get size;
 
@@ -14,7 +14,7 @@ sealed class PickedFile {
 }
 
 /// Cropped and compressed photo, ready to preview and upload.
-final class PickedPhoto extends PickedFile {
+final class PickedPhoto extends PickedItem {
   const PickedPhoto(this.bytes);
 
   final Uint8List bytes;
@@ -24,7 +24,7 @@ final class PickedPhoto extends PickedFile {
 }
 
 /// Document whose content stays on disk (mobile) or in the browser (web).
-final class PickedDocument extends PickedFile {
+final class PickedDocument extends PickedItem {
   const PickedDocument({
     required this.path,
     required this.name,

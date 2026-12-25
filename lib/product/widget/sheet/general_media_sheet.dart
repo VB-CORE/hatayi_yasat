@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/constants/index.dart';
 
 /// GeneralMediaSheet is a widget that is used to select media

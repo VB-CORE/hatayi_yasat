@@ -5,10 +5,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/model/enum/approve_dialog_type.dart';
 import 'package:lifeclient/product/model/enum/platform_exception_enum.dart';
-import 'package:lifeclient/product/package/photo_picker/photo_pick_platform.dart';
-import 'package:lifeclient/product/package/photo_picker/photo_pick_platform_io.dart'
-    if (dart.library.js_interop) 'package:lifeclient/product/package/photo_picker/photo_pick_platform_web.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
+import 'package:lifeclient/product/package/photo_picker/photo_pick_support.dart';
+import 'package:lifeclient/product/package/photo_picker/photo_pick_support_io.dart'
+    if (dart.library.js_interop) 'package:lifeclient/product/package/photo_picker/photo_pick_support_web.dart';
 import 'package:lifeclient/product/package/settings/custom_app_settings.dart';
 import 'package:lifeclient/product/widget/dialog/approve_dialog.dart';
 
@@ -19,10 +19,12 @@ enum PhotoPickType {
 
 // TODO(photo-picker): PhotoPickerManager
 final class PhotoPickerManager {
-  PhotoPickerManager({required this.context});
+  PhotoPickerManager({
+    required this.context,
+    PhotoPickSupport support = const PlatformPhotoPickSupport(),
+  }) : _support = support;
 
-  static const PhotoPickPlatform _platform = PlatformPhotoPick();
-
+  final PhotoPickSupport _support;
   final ImagePicker _picker = ImagePicker();
   final BuildContext context;
 
@@ -46,7 +48,7 @@ final class PhotoPickerManager {
     if (type == PhotoPickType.camera) mediaFile ??= await _retrieveLostFile();
     if (mediaFile == null || !context.mounted) return null;
 
-    final croppedFile = await _platform.crop(
+    final croppedFile = await _support.crop(
       context,
       sourcePath: mediaFile.path,
       aspectRatioPresets: aspectRatioPresets,
@@ -60,7 +62,7 @@ final class PhotoPickerManager {
   }
 
   Future<XFile?> _retrieveLostFile() async {
-    final response = await _platform.retrieveLostData(_picker);
+    final response = await _support.retrieveLostData(_picker);
     if (response == null || response.isEmpty) return null;
     final exception = response.exception;
     if (exception != null) {

@@ -5,10 +5,10 @@ import 'package:flutter/widgets.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
-import 'package:lifeclient/product/package/photo_picker/photo_pick_platform.dart';
+import 'package:lifeclient/product/package/photo_picker/photo_pick_support.dart';
 
-final class PlatformPhotoPick implements PhotoPickPlatform {
-  const PlatformPhotoPick();
+final class PlatformPhotoPickSupport implements PhotoPickSupport {
+  const PlatformPhotoPickSupport();
 
   @override
   Future<LostDataResponse?> retrieveLostData(ImagePicker picker) async {

@@ -12,7 +12,7 @@ import 'package:lifeclient/features/community/provider/soft_deletable_mixin.dart
 import 'package:lifeclient/features/community/query/community_paths.dart';
 import 'package:lifeclient/features/community/query/community_queries.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'group_wall_view_model.g.dart';

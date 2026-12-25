@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 final class RequestProjectModel extends Equatable {
   const RequestProjectModel({

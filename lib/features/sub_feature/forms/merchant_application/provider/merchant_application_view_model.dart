@@ -14,8 +14,8 @@ import 'package:lifeclient/features/sub_feature/forms/merchant_application/model
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/model/merchant_step_error.dart';
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/provider/merchant_application_state.dart';
 import 'package:lifeclient/features/sub_feature/forms/place_request/model/open_and_close_time_validation_model.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/file_picker/file_picker_manager.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/extension/time_of_day_extension.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -188,7 +188,7 @@ final class MerchantApplicationViewModel extends _$MerchantApplicationViewModel
     state = state.copyWith(isCommentEnabled: value);
   }
 
-  bool isFileSizeValid(PickedFile file) => file.fits(FileSizes.large);
+  bool isFileSizeValid(PickedItem file) => file.fits(FileSizes.large);
 
   MerchantStepError? validateStep(
     MerchantApplicationStep step, {
@@ -230,7 +230,7 @@ final class MerchantApplicationViewModel extends _$MerchantApplicationViewModel
   ) async {
     final deviceId = ref.read(appProviderState).deviceID;
     if (deviceId.isEmpty) return null;
-    if (!FilePickerManager.platform.isUploadSupported) return null;
+    if (!FilePickerManager.isUploadSupported) return null;
 
     final images = await _uploadImages(model);
     if (images == null) return null;
@@ -295,7 +295,7 @@ final class MerchantApplicationViewModel extends _$MerchantApplicationViewModel
   }
 
   Future<String?> _uploadDocument(PickedDocument document) async {
-    final result = await FilePickerManager.platform.upload(
+    final result = await FilePickerManager.upload(
       document,
       storage: storageService,
       root: RootStorageName.pending,

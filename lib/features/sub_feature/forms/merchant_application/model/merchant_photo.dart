@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 sealed class MerchantPhoto extends Equatable {
   const MerchantPhoto();

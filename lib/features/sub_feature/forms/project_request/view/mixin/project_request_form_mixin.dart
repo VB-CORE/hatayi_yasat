@@ -5,8 +5,8 @@ import 'package:lifeclient/features/sub_feature/forms/project_request/provider/p
 import 'package:lifeclient/features/sub_feature/forms/project_request/view/project_request_form.dart';
 import 'package:lifeclient/features/sub_feature/forms/request_form.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/model/request_project_model.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/dialog/general_form_success_dialog.dart';
 

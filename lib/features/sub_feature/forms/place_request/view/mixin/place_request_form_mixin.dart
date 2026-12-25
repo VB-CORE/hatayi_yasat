@@ -11,7 +11,7 @@ import 'package:lifeclient/features/sub_feature/forms/place_request/view/mixin/p
 import 'package:lifeclient/features/sub_feature/forms/place_request/view/place_request_form.dart';
 import 'package:lifeclient/features/sub_feature/forms/request_form.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/dialog/general_form_success_dialog.dart';
 
@@ -44,8 +44,9 @@ mixin PlaceRequestFormMixin
   @override
   void initState() {
     super.initState();
-    final productProviderState =
-        ref.read(ProjectDependencyItems.productProviderState);
+    final productProviderState = ref.read(
+      ProjectDependencyItems.productProviderState,
+    );
     categoryModels = productProviderState.categoryItems;
     regionalCityModels = productProviderState.regionalCityItems;
     _regionalTownModels = productProviderState.regionalTownItems;

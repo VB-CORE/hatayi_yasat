@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lifeclient/features/community/group_detail/wall/provider/group_wall_view_model.dart';
 import 'package:lifeclient/features/community/group_detail/wall/view/widget/wall_composer.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/extension/file_size_extension.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/sheet/media_photo_sheet.dart';
@@ -51,7 +51,8 @@ mixin WallComposerMixin
     final isAdded = await ref
         .read(groupWallViewModelProvider(widget.groupId).notifier)
         .addPost(content, imageFile: imageFile);
-    if (isAdded || !mounted) {
+    if (!mounted) return;
+    if (isAdded) {
       postController.clear();
       setState(() => _postImageFile = null);
       return;

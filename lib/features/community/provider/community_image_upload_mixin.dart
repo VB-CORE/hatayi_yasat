@@ -1,6 +1,6 @@
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/dependency/index.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:uuid/uuid.dart';
 
 mixin CommunityImageUploadMixin on ProjectDependencyMixin {

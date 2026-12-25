@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:life_shared/life_shared.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 final class CreateGroupModel extends Equatable {
   const CreateGroupModel({

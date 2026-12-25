@@ -3,14 +3,14 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/model/merchant_photo.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/utility/extension/file_size_extension.dart';
 
 PickedDocument _document(int size) =>
     PickedDocument(path: '/tmp/a.pdf', name: 'a.pdf', size: size);
 
 void main() {
-  group('PickedFile.fits', () {
+  group('PickedItem.fits', () {
     for (final limit in FileSizes.values) {
       test('${limit.name} accepts the exact limit, rejects one byte more', () {
         expect(_document(limit.toByte).fits(limit), isTrue);

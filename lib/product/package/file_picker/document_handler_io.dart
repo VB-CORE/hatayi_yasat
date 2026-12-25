@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:life_shared/life_shared.dart';
-import 'package:lifeclient/product/package/file_picker/document_platform.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
+import 'package:lifeclient/product/package/file_picker/document_handler.dart';
 import 'package:lifeclient/product/widget/dialog/pdf_preview_dialog_io.dart';
 
-final class PlatformDocument implements DocumentPlatform {
-  const PlatformDocument();
+final class PlatformDocumentHandler implements DocumentHandler {
+  const PlatformDocumentHandler();
 
   @override
   bool get isUploadSupported => true;

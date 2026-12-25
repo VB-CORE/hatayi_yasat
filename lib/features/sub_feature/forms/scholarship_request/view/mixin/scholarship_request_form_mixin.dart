@@ -6,8 +6,8 @@ import 'package:lifeclient/features/sub_feature/forms/request_form.dart';
 import 'package:lifeclient/features/sub_feature/forms/scholarship_request/provider/scholarship_request_provider.dart';
 import 'package:lifeclient/features/sub_feature/forms/scholarship_request/view/scholarship_request_form.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/model/request_scholarship_model.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/dialog/index.dart';
 

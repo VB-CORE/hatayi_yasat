@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:life_shared/life_shared.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 /// Document operations that differ between mobile and web.
-abstract interface class DocumentPlatform {
+abstract interface class DocumentHandler {
   /// False where [upload] always fails; check it before any other upload of the
   /// same form, otherwise those files are left orphaned in Storage.
   bool get isUploadSupported;

@@ -7,8 +7,8 @@ import 'package:lifeclient/features/community/create_group/model/create_group_mo
 import 'package:lifeclient/features/community/create_group/provider/create_group_view_model.dart';
 import 'package:lifeclient/features/community/create_group/view/create_group_view.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/constants/app_constants.dart';
 import 'package:lifeclient/product/utility/extension/file_size_extension.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
@@ -54,7 +54,7 @@ mixin CreateGroupViewMixin
     final file = await PhotoPickerManager(context: context).pickPhoto(
       type: type,
     );
-    if (file == null) return;
+    if (file == null || !mounted) return;
     setState(() => _coverImageFile = file);
   }
 

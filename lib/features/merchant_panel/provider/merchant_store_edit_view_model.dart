@@ -4,7 +4,7 @@ import 'package:lifeclient/core/dependency/project_dependency_mixin.dart';
 import 'package:lifeclient/features/merchant_panel/provider/merchant_panel_view_model.dart';
 import 'package:lifeclient/features/merchant_panel/provider/merchant_store_edit_state.dart';
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/model/merchant_photo.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/utility/extension/store_etension.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -28,8 +28,7 @@ final class MerchantStoreEditViewModel extends _$MerchantStoreEditViewModel
     );
   }
 
-  bool isFileSizeValid(PickedPhoto file) =>
-      file.fits(FileSizes.medium);
+  bool isFileSizeValid(PickedPhoto file) => file.fits(FileSizes.medium);
 
   void addPhoto(PickedPhoto file) {
     if (state.photos.length >= maxPhotoCount) return;

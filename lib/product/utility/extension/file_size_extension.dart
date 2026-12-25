@@ -1,7 +1,7 @@
 import 'package:life_shared/life_shared.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
-extension FileSizeX on PickedFile {
+extension FileSizeX on PickedItem {
   bool get exceedsUploadLimit => !fits(uploadLimit);
 
   static const FileSizes uploadLimit = FileSizes.large;

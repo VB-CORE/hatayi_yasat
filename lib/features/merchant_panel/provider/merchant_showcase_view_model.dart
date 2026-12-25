@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/dependency/project_dependency_mixin.dart';
 import 'package:lifeclient/features/merchant_panel/provider/merchant_showcase_state.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -25,8 +25,7 @@ final class MerchantShowcaseViewModel extends _$MerchantShowcaseViewModel
 
   String createModuleId() => const Uuid().v4();
 
-  bool isFileSizeValid(PickedPhoto file) =>
-      file.fits(FileSizes.medium);
+  bool isFileSizeValid(PickedPhoto file) => file.fits(FileSizes.medium);
 
   void togglePreview() => state = state.copyWith(isPreview: !state.isPreview);
 

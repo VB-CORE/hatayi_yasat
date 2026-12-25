@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/theme/app_colors.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/file_picker/file_extension_enum.dart';
 import 'package:lifeclient/product/package/file_picker/upload_file_v2_mixin.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/decorations/colors_custom.dart';
 import 'package:lifeclient/product/utility/decorations/empty_box.dart';
 import 'package:lifeclient/product/widget/general/index.dart';
@@ -68,15 +68,14 @@ class UploadFileSectionV2State extends State<UploadFileSection>
                 const EmptyBox.smallWidth(),
                 ValueListenableBuilder<PickedDocument?>(
                   valueListenable: documentFileNotifier,
-                  builder: (context, file, _) =>
-                      Expanded(
-                        child: isFilePicked(file)
-                            ? _UploadedFileText(
-                                fileName: file!.name,
-                                onPressed: () => showPdfFilePreview(file),
-                              )
-                            : _HintText(hintText: widget.hintText),
-                      ),
+                  builder: (context, file, _) => Expanded(
+                    child: isFilePicked(file)
+                        ? _UploadedFileText(
+                            fileName: file!.name,
+                            onPressed: () => showPdfFilePreview(file),
+                          )
+                        : _HintText(hintText: widget.hintText),
+                  ),
                 ),
                 const EmptyBox.smallWidth(),
                 ValueListenableBuilder(

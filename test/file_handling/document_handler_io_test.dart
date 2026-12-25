@@ -6,8 +6,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_shared/life_shared.dart';
-import 'package:lifeclient/product/package/file_picker/document_platform_io.dart';
-import 'package:lifeclient/product/package/picked_file/picked_file.dart';
+import 'package:lifeclient/product/package/file_picker/document_handler_io.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 final class _RecordingStorage implements CustomStorageService {
   File? file;
@@ -43,21 +43,24 @@ final class _RecordingStorage implements CustomStorageService {
 }
 
 void main() {
-  test('mobile upload hands the picked file to life_shared unchanged', () async {
-    final storage = _RecordingStorage();
+  test(
+    'mobile upload hands the picked file to life_shared unchanged',
+    () async {
+      final storage = _RecordingStorage();
 
-    final result = await const PlatformDocument().upload(
-      const PickedDocument(path: '/tmp/a.pdf', name: 'a.pdf', size: 10),
-      storage: storage,
-      root: RootStorageName.scholarship,
-      key: 'key',
-      size: FileSizes.small,
-    );
+      final result = await const PlatformDocumentHandler().upload(
+        const PickedDocument(path: '/tmp/a.pdf', name: 'a.pdf', size: 10),
+        storage: storage,
+        root: RootStorageName.scholarship,
+        key: 'key',
+        size: FileSizes.small,
+      );
 
-    expect(const PlatformDocument().isUploadSupported, isTrue);
-    expect(result.dataOrNull, 'scholarship/key');
-    expect(storage.file?.path, '/tmp/a.pdf');
-    expect(storage.size, FileSizes.small);
-    expect(storage.type, StorageTypes.pdf);
-  });
+      expect(const PlatformDocumentHandler().isUploadSupported, isTrue);
+      expect(result.dataOrNull, 'scholarship/key');
+      expect(storage.file?.path, '/tmp/a.pdf');
+      expect(storage.size, FileSizes.small);
+      expect(storage.type, StorageTypes.pdf);
+    },
+  );
 }
