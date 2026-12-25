@@ -7,6 +7,7 @@ import 'package:lifeclient/product/widget/builder/web_layout_scope.dart';
 import 'package:lifeclient/product/widget/card/event_card.dart';
 import 'package:lifeclient/product/widget/divider/sheet_gap_divider.dart';
 import 'package:lifeclient/product/widget/general/qr_image/general_qr_image.dart';
+import 'package:lifeclient/product/widget/sheet/general_select_sheet.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 /// `WebShell` hands its child the card size as `MediaQuery` size, so the web
@@ -150,6 +151,28 @@ void main() {
 
       expect(divider.indent, 640 * .4);
     });
+  });
+
+  testWidgets('SheetGapDivider lays out inside the select sheet', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => GeneralSelectSheet.show(context, items: const []),
+          child: const Text('open'),
+        ),
+      ),
+      size: _phone,
+      web: false,
+    );
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(tester.widget<Divider>(find.byType(Divider)).indent, 390 * .4);
   });
 
   group('GeneralQrImage', () {
