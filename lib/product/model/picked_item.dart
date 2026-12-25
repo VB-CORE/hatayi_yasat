@@ -23,7 +23,7 @@ final class PickedPhoto extends PickedItem {
   int get size => bytes.length;
 }
 
-/// Document whose content stays on disk (mobile) or in the browser (web).
+/// Document that stays on disk on mobile and is held in memory on web.
 final class PickedDocument extends PickedItem {
   const PickedDocument({
     required this.path,

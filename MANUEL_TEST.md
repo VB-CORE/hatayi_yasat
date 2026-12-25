@@ -248,12 +248,15 @@ bash scripts/deploy_web.sh local       # release önizleme (deploy yok), http://
 | W2 | **Google ile devam et** | Popup açılır, giriş olur; Apple butonu **yok** |
 | W3 | Bir mekan detayı aç → sayfayı yenile → geri | Detay yeniden yüklenir, geri çalışır |
 | W4 | Pencereyi daralt / genişlet | Geniş ekranda kart + sidebar; sayfa sıfırlanmaz |
-| W5 | Proje talebinde fotoğraf yükle | Sonucu not et: foto seçimi akışlarının web desteği eksik (WEB-40) |
+| W5 | Proje talebinde fotoğraf yükle | Foto seçilir, Cropper.js penceresinde kırpılır, talep gönderilince yüklenir |
+| W6 | Giriş yap → burs başvurusu formu → 100 KB altında PDF seç → gönder | Başvuru gider; Storage'da `scholarship/` altında nesne oluşur, `ownerUid` metadata'sı ve `application/pdf` türü var |
+| W7 | Başvurusu olmayan hesap → esnaf başvurusu → 1000 KB altında PDF seç → gönder | Başvuru gider; Storage'da `pending/` altında nesne oluşur, `ownerUid` metadata'sı ve `application/pdf` türü var |
+| W8 | İki formda da sınırın üstünde PDF seç | Dosya boyutu uyarısı (snackbar) çıkar, belge forma eklenmez |
 
 Web'de **bilerek** çalışmayanlar (hata sayılmaz):
 
 - CLAUDE.md §9 tablosu: Crashlytics raporlama, FCM topic aboneliği, uygulama içi WebView
-  (sayfa yeni sekmede açılır), Google Maps, PDF görüntüleme, fotoğraf kırpma.
+  (sayfa yeni sekmede açılır), uygulama içi PDF görüntüleme (belge yeni sekmede açılır).
 - Koddaki `_web` dosyaları: "Bizi Değerlendirin", uygulama ikonu rozeti, bildirim izni
   bölümü ve telefon ayarlarını açma, tanıtım ekranı.
 
