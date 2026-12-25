@@ -113,16 +113,8 @@ void main() {
     return result;
   }
 
-  test('uploads no photo where the document cannot be uploaded', () async {
-    final handler = FakeDocumentHandler(isUploadSupported: false);
-
-    expect(await submit(handler), isNull);
-    expect(storage.photoUploads, 0);
-    expect(handler.uploadCalls, 0);
-  });
-
-  test('uploads the photo first where documents are supported', () async {
-    final handler = FakeDocumentHandler(isUploadSupported: true);
+  test('uploads the photo before the document', () async {
+    final handler = FakeDocumentHandler();
 
     expect(await submit(handler), isNull);
     expect(storage.photoUploads, 1);

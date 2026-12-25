@@ -297,7 +297,8 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   yalnızca bu `_io`/`_web` dosyalarında import edilir.
 - **Seçilen dosyalar** `File` değil [picked_item.dart](lib/product/model/picked_item.dart)
   tipleriyle taşınır: `PickedPhoto` (kırpılmış + sıkıştırılmış byte'lar,
-  `Image.memory` ile gösterilir) ve `PickedDocument` (path + ad + boyut). Boyut
+  `Image.memory` ile gösterilir) ve `PickedDocument` (path + ad + boyut; web'de
+  ayrıca byte'lar). Boyut
   sınırı `fits(FileSizes.x)` ile kontrol edilir (WEB-40, #513).
 - **Mevcut istisnalar**: bu kural yeni koddan önce yazılmış dosyaları
   bağlamaz; §3'teki toplu migrasyon yapılmama politikası burada da geçerlidir —
@@ -340,7 +341,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   | add_2_calendar | [calendar_saver.dart](lib/product/package/calendar/calendar_saver.dart) | `.ics` indirir ([calendar_ics.dart](lib/product/package/calendar/calendar_ics.dart)) |
   | share / path_provider | [app_share.dart](lib/product/package/share/app_share.dart) | Web Share API; dosya bellekte (`XFile.fromData`) |
   | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
-  | file_picker / syncfusion_flutter_pdfviewer | [document_handler.dart](lib/product/package/file_picker/document_handler.dart), wrapper `FilePickerManager` | Seçilen belge yeni sekmede açılır; yükleme yok, form yerine `DocumentUploadGate` bilgisi (WEB-40) |
+  | file_picker / syncfusion_flutter_pdfviewer | [document_handler.dart](lib/product/package/file_picker/document_handler.dart), wrapper `FilePickerManager` | Seçilen belge yeni sekmede açılır; yükleme byte'lardan `uploadFileBytes` ile yapılır (WEB-40) |
   | image_cropper | [photo_pick_support.dart](lib/product/package/photo_picker/photo_pick_support.dart), wrapper `PhotoPickerManager` | Cropper.js dialog'u (`web/cropperjs/`) |
   | firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; web push gelene kadar izin istenmez (#508) |
 
@@ -361,7 +362,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Destekleniyor; konum (my-location) kapalı, `liteMode` yok sayılır. Key `MAPS_WEB_API_KEY` ile verilir; key yoksa ya da script 5 sn içinde yüklenmezse `MapsSupport.isAvailable` `false` olur ve harita yerine `MapUnavailableView` gösterilir. **Key herkese açıktır; repository variable olarak tanımlanmadan ya da herkese açık bir origin'de kullanılmadan önce HTTP referrer kısıtlaması zorunludur — sahibinin adımı, #507 (bekliyor)** | WEB-24 |
 | PDF önizleme (syncfusion) | Kullanılmaz; seçilen belge yeni sekmede açılır | WEB-40 (#513) |
-| Belge (PDF) yükleme | Desteklenmiyor; burs ve esnaf başvurusu formu yerine mobil uygulamaya yönlendiren bilgi gösterilir ([document_upload_gate.dart](lib/product/widget/general/document_upload_gate.dart)) | WEB-40 (#513): yalnızca bu bekliyor, life_shared'e byte ile belge yükleme API'si gerekiyor |
+| Belge (PDF) yükleme | Destekleniyor (life_shared 7.2.0, byte ile); gerçek tarayıcıda yükleme elle doğrulanmadı | WEB-40 (#513) |
 | Foto kırpma (image_cropper) | Çalışır; Cropper.js 1.6.2 `web/cropperjs/` altından yüklenir (v2 uyumsuz) | WEB-40 (#513) |
 | Onboarding | Gösterilmez; splash doğrudan login/ana sayfaya geçer, `/onboard` login'e yönlenir ([onboarding_availability.dart](lib/product/feature/onboarding/onboarding_availability.dart)) | ticket yok |
 

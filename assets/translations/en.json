@@ -447,9 +447,7 @@
   },
   "fileUpload": {
     "upload": "Upload",
-    "update": "Update",
-    "mobileOnlyTitle": "Apply from the mobile app",
-    "mobileOnlyDescription": "This application requires a document upload and can currently only be submitted from the Hatayı Yaşat mobile app."
+    "update": "Update"
   },
   "favorite": {
     "title": "Favorites",

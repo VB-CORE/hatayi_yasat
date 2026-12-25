@@ -4,10 +4,6 @@ import 'package:lifeclient/product/model/picked_item.dart';
 
 /// Document operations that differ between mobile and web.
 abstract interface class DocumentHandler {
-  /// False where [upload] always fails; check it before any other upload of the
-  /// same form, otherwise those files are left orphaned in Storage.
-  bool get isUploadSupported;
-
   Future<PickedDocument?> pick(List<String> allowedExtensions);
 
   Future<void> preview(BuildContext context, PickedDocument document);

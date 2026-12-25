@@ -11,9 +11,6 @@ final class PlatformDocumentHandler implements DocumentHandler {
   const PlatformDocumentHandler();
 
   @override
-  bool get isUploadSupported => true;
-
-  @override
   Future<PickedDocument?> pick(List<String> allowedExtensions) async {
     final result = await FilePicker.pickFiles(
       type: FileType.custom,
