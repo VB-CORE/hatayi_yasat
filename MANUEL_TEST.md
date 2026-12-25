@@ -1,6 +1,7 @@
 # Esnaf Paneli — Manuel Test Senaryoları
 
 > Geçici doküman. Emülatör üzerinde elle test için; iş bitince silinebilir.
+> Sondaki **Web geçişi — mobil regresyon** bölümü kalıcıdır (WEB-44, #517), silinmez.
 
 Beklenen değerler `mobile-emulator-kit/seed_merchant.mjs` verisine göre birebir yazıldı.
 
@@ -134,3 +135,155 @@ Elle doğrulamak istersen (Emülatör UI'da `merchant@hatay.test` oturumuyla):
 - Fotoğraflarda **sürükle-bırak sıralama yok** — kapağı değiştirmek için silip yeniden ekle.
 - Kampanyanın **kullanıcı tarafındaki QR gösterimi** ayrı iş.
 - Dart tarafında **unit test yok** (kurallar test edildi).
+
+---
+
+# Web geçişi — mobil regresyon
+
+Web geçişi PR'larında ve her epic sonunda **gerçek telefonda** yapılır. CI yalnızca
+`flutter analyze`, `flutter test` ve web build'i koşar; aşağıdakilerin hiçbirini görmez.
+`9.0.0` sonrası nelerin değiştiği ve hangi adımların neden riskli olduğu:
+[docs/mobile_regression_9.0.0_main.md](docs/mobile_regression_9.0.0_main.md).
+
+## Hazırlık
+
+- Bir Android ve bir iOS **gerçek cihaz** (Apple girişi ve push simülatörde doğrulanmış sayılmaz).
+- Gerçek Firebase projesine (`savehatay`) bağlı build. Yukarıdaki emülatör hesapları burada geçmez.
+- Mağazadaki `9.0.0` kurulu bir cihazda **üzerine güncelleme** de denenir (oturum, favoriler, ayarlar).
+- Test için Google ve Apple hesabı; esnaf başvurusu olmayan bir hesap ve onaylı mekan sahibi bir hesap.
+- **Dikkat:** bu adımlar canlı veriye yazar. Başvuru, proje talebi ve vitrin kartlarında adı
+  `TEST` ile başlat, sonra admin panelinden reddet / sil.
+
+## L · Giriş (Google / Apple)
+
+| # | Ön koşul | Adım | Beklenen |
+|---|---|---|---|
+| L1 | Temiz kurulum | Uygulamayı aç, tanıtım ekranlarını geç | Giriş ekranı gelir; iOS'ta Google + Apple, Android'de yalnızca Google butonu |
+| L2 | Küçük ekranlı telefon ve (varsa) tablet | Giriş ekranını TR ve EN dilinde kontrol et | Buton metinleri kesilmiyor; tablette içerik ortada, sınırlı genişlikte |
+| L3 | Çıkış yapılmış | **Google ile devam et** → hesap seç | Ana sayfa açılır; Profil'de ad ve e-posta görünür |
+| L4 | Çıkış yapılmış, iOS | **Apple ile devam et** | Ana sayfa açılır; Profil dolu gelir |
+| L5 | Çıkış yapılmış | Hesap seçme penceresini kapat | Giriş ekranında kalır, hata mesajı çıkmaz |
+| L6 | Uçak modu | Google ile dene | İnternet uyarısı; uygulama kilitlenmez |
+| L7 | Çıkış yapılmış | **Misafir olarak devam et** → + menüsü → **Yeni Proje Talebi** | Giriş ekranı açılır; giriş yapınca proje talebi formuna döner |
+| L8 | Giriş yapılmış | Uygulamayı tamamen kapatıp aç | Giriş ekranı gelmeden ana sayfa açılır, oturum korunur |
+| L9 | Giriş yapılmış | Profil → **Çıkış Yap**, sonra Google ile tekrar gir | Çıkış yapılır; tekrar girişte hesap yeniden seçilebilir |
+| L10 | Giriş yapılmış | Profil → Favorilerim / Kaydedilen Haberler / Reklamlar / Ayarlar / Geliştiriciler, her birinden **geri** | Her seferinde Profil sekmesine döner (uygulama kapanmaz, başka sekmeye atmaz) |
+| L11 | `9.0.0` kurulu, giriş yapılmış, favori eklenmiş | Yeni build'i üzerine kur | Oturum, favoriler ve tema aynen durur; tanıtım ekranı tekrar gelmez |
+
+## P · Fotoğraf yükleme
+
+| # | Ön koşul | Adım | Beklenen |
+|---|---|---|---|
+| P1 | Giriş yapılmış | + menüsü → **Yeni Proje Talebi** → fotoğrafı galeriden seç → gönder | Yüklenir, başarı mesajı; izin / "unauthorized" hatası yok |
+| P2 | Giriş yapılmış | Aynı adımda fotoğrafı **kamera** ile çek | İzin sorulur, fotoğraf forma gelir ve yüklenir |
+| P3 | Fotoğraf izni reddedilmiş | Galeriden seçmeyi dene → izin penceresinde ayarlara git | Telefonun uygulama ayarları açılır |
+| P4 | Giriş yapılmış | + menüsü → **Yeni Burs Talebi** → dosya ekle → gönder | Dosya yüklenir, başarı mesajı |
+| P5 | Onaylı mekan sahibi | Esnaf Paneli → **Mekan** → fotoğraf ekle, birine dokun, birini sil → Kaydet | Ekleme, dokunma ve silme ayrı ayrı çalışır; kayıt sonrası galeri güncel |
+| P6 | Onaylı mekan sahibi | Esnaf Paneli → **Vitrin** → yeni kart → **Görsel ekle** → Yayınla | Görsel yüklenir ve kartta görünür |
+| P7 | Topluluk yetkisi olan hesap | Grup duvarına fotoğraflı gönderi at; yetki varsa **Grup Oluştur** kapak fotoğrafı ekle | İkisi de yüklenir ve görünür |
+
+## M · Mekan başvurusu (Esnaf Başvurusu)
+
+Kullanıcının gördüğü başvuru akışı budur: + menüsündeki **Yeni İşletme Talebi** ya da
+Profil'deki "Mekanın var mı? Esnaf olarak başvur." kartı.
+
+| # | Ön koşul | Adım | Beklenen |
+|---|---|---|---|
+| M1 | Çıkış yapılmış | + menüsü → **Yeni İşletme Talebi** | Giriş ekranı açılır |
+| M2 | Başvurusu olmayan hesap | Profil kartından başvuruyu aç, boş halde **Devam et** | Adım ilerlemez; eksik alan ya da uyarı görünür |
+| M3 | 〃 | **Firma** adımını doldur → **Devam et**; **Geri** ile dön | Girilen değerler durur |
+| M4 | 〃 | **Görünüm & Konum**: fotoğraf ekle, haritadan konum seç, saatleri gir | Fotoğraflar ve konum formda görünür |
+| M5 | 〃 | Açıklama (Firma) ve adres alanında klavyedeki onay tuşuna bas | Klavyenin onay tuşu **Devam et** gibi davranır: eksik varsa uyarır, tamsa sonraki adıma geçer |
+| M6 | 〃, **Yetkili Bilgisi** adımı, yalnız Android (iOS telefon klavyesinde onay tuşu yok) | Aidiyet belgesi eksikken telefon alanında klavyedeki onay tuşuna bas | Başvuru **gönderilmez**, eksik alan gösterilir |
+| M7 | Tüm adımlar dolu | **Başvuruyu Gönder**, gönderilirken tekrar ve **Geri**'ye bas | Tek başvuru oluşur; "İnceleniyor" ekranı açılır |
+| M8 | Başvuru beklemede | Uygulamayı kapatıp aç → Profil kartı | "Başvurunuz inceleniyor"; kart durum ekranını açar |
+
+## V · Esnaf vitrini
+
+Emülatörde ayrıntılı senaryolar yukarıdaki **E · Vitrin** (E1–E10) ve **D4**'tedir.
+(`mobile-emulator-kit` repoda yok; o bölümler için yerelde bulunması gerekir.)
+Gerçek cihazda kısa tur:
+
+| # | Ön koşul | Adım | Beklenen |
+|---|---|---|---|
+| V1 | Onaylı mekan sahibi | Profil → **Esnaf Panelim** → **Vitrin** | Mevcut kartlar listelenir |
+| V2 | 〃 | Yeni **Duyuru** kartı: başlık, açıklama, görsel → **Yayınla** | "Vitrin güncellendi." ve kart listede |
+| V3 | En az 2 kart | Kartı sürükleyip sırayı değiştir, paneli kapatıp aç | Sıra korunur |
+| V4 | 〃 | **Önizleme** → **Düzenlemeye dön** | Yalnızca yayındaki kartlar; dönüş çalışır |
+| V5 | Ziyaretçi | Mekan detayı → Hakkında | Yayındaki kartlar görünür; açıklama metni uzun basınca seçilebilir |
+| V6 | Onaylı mekan sahibi | Panel → **İndirim kuponları** → geri | Kupon sayfası açılır, geri panele döner |
+| V7 | V2'deki kart | Kartı sil | Listeden ve mekan detayından kalkar |
+
+## N · Bildirimler
+
+N4–N7 için data alanı olan bir FCM mesajı gerekir: mekan `id`, etkinlik `campaignId`,
+haber `newsId`, duyuru `advertiseId`, bağlantı `id` + `link` (değer: ilgili belge id'si / URL).
+Admin panelinin tek bir token'a gönderip gönderemediği bu repodan doğrulanmadı; olmazsa
+Firebase Console → Messaging → "Send test message" ile token'a gönder.
+
+| # | Ön koşul | Adım | Beklenen |
+|---|---|---|---|
+| N1 | Temiz kurulum | Ana sayfaya ilk kez gel | Sistem bildirim izni sorulur |
+| N2 | İzin verilmiş | Profil → **Ayarlar** → Bildirim | Anahtar açık ve soluk (dokunulamaz) |
+| N3 | 〃 | Telefon ayarlarından izni kapat, uygulamaya dön, anahtara dokun → onayla | Anahtar kapalı görünür; onay penceresinden sonra telefonun bildirim ayarları açılır, izni açıp dönünce anahtar açılır |
+| N4 | İzin verilmiş, uygulama **açık** | Test cihazına bildirim gönder | Uygulama içi uyarı çıkar; **Aç** doğru detaya götürür |
+| N5 | Uygulama **arka planda** | Bildirim gönder, dokun | Doğru detay açılır |
+| N6 | Uygulama **tamamen kapalı** | Bildirim gönder, dokun | Splash → ana sayfa → doğru detay; splash'ta takılmaz |
+| N7 | 〃 | Detaydan **geri** | Ana sayfaya döner |
+| N8 | Okunmamış bildirim | Zil ikonu → listeden birine dokun → geri → **Tümü okundu** | Detay açılır; rozet ve uygulama ikonu sayacı sıfırlanır |
+
+> N4–N6 canlı kullanıcılara da gidebilir. Toplu konu yerine yalnızca test cihazının
+> token'ına gönder.
+
+## Web duman testi
+
+```bash
+flutter run -d chrome                  # geliştirme
+bash scripts/deploy_web.sh local       # release önizleme (deploy yok), http://localhost:5050
+```
+
+| # | Adım | Beklenen |
+|---|---|---|
+| W1 | Uygulamayı aç | Tanıtım ekranı **yok**; giriş ya da ana sayfa açılır |
+| W2 | **Google ile devam et** | Popup açılır, giriş olur; Apple butonu **yok** |
+| W3 | Bir mekan detayı aç → sayfayı yenile → geri | Detay yeniden yüklenir, geri çalışır |
+| W4 | Pencereyi daralt / genişlet | Geniş ekranda kart + sidebar; sayfa sıfırlanmaz |
+| W5 | Proje talebinde fotoğraf yükle | Sonucu not et: foto seçimi akışlarının web desteği eksik (WEB-40) |
+
+Web'de **bilerek** çalışmayanlar (hata sayılmaz):
+
+- CLAUDE.md §9 tablosu: Crashlytics raporlama, FCM topic aboneliği, uygulama içi WebView
+  (sayfa yeni sekmede açılır), Google Maps, PDF görüntüleme, fotoğraf kırpma.
+- Koddaki `_web` dosyaları: "Bizi Değerlendirin", uygulama ikonu rozeti, bildirim izni
+  bölümü ve telefon ayarlarını açma, tanıtım ekranı.
+
+## Maestro
+
+CI'da koşmaz (emülatör / simülatör ister); epic sonunda elle çalıştırılır.
+
+```bash
+# iOS simülatör açık ve uygulama kurulu olmalı
+flutter run -d <simulator_id>          # bir kez kur, sonra q
+maestro test maestro/flows/regression/basic_test.yaml
+```
+
+| Akış | Maestro kapsıyor mu |
+|---|---|
+| Giriş (Google / Apple) | Hayır |
+| Fotoğraf yükleme | Hayır |
+| Mekan başvurusu | Hayır |
+| Esnaf vitrini | Hayır |
+| Bildirimler | Hayır |
+
+Mevcut akışlar yalnızca açılış, tanıtım ekranı, splash, "Yenilikler" penceresi ve alt
+menü geçişlerine bakar. Yani **beş akışın tamamı elle test edilir**.
+
+Dosyalardan okunarak görülen sorunlar (burada çalıştırılmadı):
+
+- `maestro/run_tests.sh` repoda olmayan akışlara işaret ediyor (`features/*`,
+  `core/navigation.yaml`, `regression/full_app_test.yaml`).
+- `regression/smoke_tests.yaml` `output.home.*` kullanıyor, `elements/common.js`
+  yalnızca `output.common` tanımlıyor.
+- `run_basic.sh` uygulama ve akış yollarını farklı klasörlere göre veriyor.
+- `basic_test.yaml` giriş ekranını geçmiyor; giriş yapılmamış temiz kurulumda
+  "Mekanlar!" adımında kalması beklenir.
