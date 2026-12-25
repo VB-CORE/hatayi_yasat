@@ -60,7 +60,7 @@ Bu yüzden düzeltmeler **web hatası değil, token borcu** olarak yapıldı ve 
 
 | Konu | Neden bu issue'da değil | Takip |
 |---|---|---|
-| `context.sized.dynamicHeight/Width` (64 kullanım) | Viewport oranı; masaüstü yüksekliğinde asıl web riski | WEB-12 [#489](https://github.com/VB-CORE/hatayi_yasat/issues/489) |
+| `context.sized.dynamicHeight/Width` (64 kullanım) | Viewport oranı; ayrı denetlendi, sonuç: [web_dynamic_sizes.md](web_dynamic_sizes.md) | WEB-12 [#489](https://github.com/VB-CORE/hatayi_yasat/issues/489) |
 | `place_filter_sheet.dart` `MediaQuery.sizeOf(context).height * 0.92` ve diğer sheet/dialog yükseklikleri | Sheet'in kabuk içinde kalmasına bağlı | WEB-13 [#491](https://github.com/VB-CORE/hatayi_yasat/issues/491) |
 | Sabit `fontSize` değerleri (17 kullanım, örn. `AppText.title.copyWith(fontSize: 18)`) | Tipografi token'ı, boyut değil | Takip issue'su açılacak |
 | Sheet tutamacı (`SheetHandle`) web'de sürüklenemiyor | Mouse'ta anlamsız görsel öğe | Takip issue'su açılacak |

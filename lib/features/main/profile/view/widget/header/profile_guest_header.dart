@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:kartal/kartal.dart';
 import 'package:lifeclient/core/theme/app_colors.dart';
 import 'package:lifeclient/core/theme/app_radius.dart';
 import 'package:lifeclient/core/theme/app_shadows.dart';
@@ -9,13 +8,14 @@ import 'package:lifeclient/core/theme/app_text.dart';
 import 'package:lifeclient/product/generated/assets.gen.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/navigation/app_router.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 
 final class ProfileGuestHeader extends StatelessWidget {
   const ProfileGuestHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final logoSize = context.sized.dynamicWidth(0.15);
+    final logoSize = context.webCappedWidth(0.15);
 
     return Column(
       mainAxisSize: MainAxisSize.min,

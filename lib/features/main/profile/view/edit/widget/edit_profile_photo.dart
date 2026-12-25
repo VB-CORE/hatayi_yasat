@@ -1,11 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart'; // veya projedeki paket importu
 import 'package:flutter/material.dart';
-import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/theme/app_colors.dart';
 import 'package:lifeclient/product/model/auth/user/avatar_type_model.dart';
 import 'package:lifeclient/product/model/auth/user/avatar_types.dart';
 import 'package:lifeclient/product/utility/constants/duration_constant.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 
 final class EditProfilePhoto extends StatefulWidget {
   const EditProfilePhoto({
@@ -22,7 +22,7 @@ final class EditProfilePhoto extends StatefulWidget {
 }
 
 final class _EditProfilePhotoState extends State<EditProfilePhoto> {
-  late final CarouselSliderController _controller; 
+  late final CarouselSliderController _controller;
 
   List<AvatarTypeModel> get _types => AvatarTypes.all;
 
@@ -39,7 +39,7 @@ final class _EditProfilePhotoState extends State<EditProfilePhoto> {
 
   @override
   Widget build(BuildContext context) {
-    final maxRadius = context.sized.dynamicWidth(0.14);
+    final maxRadius = context.webCappedWidth(0.14);
     final containerHeight = maxRadius * 3;
 
     return SizedBox(

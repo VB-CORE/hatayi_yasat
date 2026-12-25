@@ -12,6 +12,7 @@ import 'package:lifeclient/product/utility/constants/app_icons.dart';
 import 'package:lifeclient/product/utility/constants/duration_constant.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
 import 'package:lifeclient/product/utility/decorations/empty_box.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 import 'package:lifeclient/product/widget/app_bar/page_app_bar.dart';
 import 'package:lifeclient/product/widget/general/general_not_found_widget.dart';
 import 'package:lifeclient/product/widget/general/index.dart';
@@ -44,7 +45,7 @@ class _UserQrViewState extends ConsumerState<UserQrView>
     }
 
     final placeHolderSize =
-        context.sized.dynamicWidth(QrImageConstants.sizeFactor) *
+        context.webCappedWidth(QrImageConstants.sizeFactor) *
         QrImageConstants.embeddedSizeRatio;
 
     return GeneralScaffold(

@@ -37,3 +37,6 @@ jobs:
 
       - name: Build Web
         run: flutter build web --release
+
+      - name: Check dynamic size usage
+        run: bash ./scripts/check_dynamic_sizes.sh

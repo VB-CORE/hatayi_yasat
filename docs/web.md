@@ -3,7 +3,8 @@
 Bu dosya web tarafının tek referansı: yayın akışı, App Check, hosting başlıkları,
 domain ve build notları. İş takibi EPIC [#535](https://github.com/VB-CORE/hatayi_yasat/issues/535)
 ve `WEB-*` issue'larında; burada yalnızca kalıcı bilgi tutulur. Ayrıntı notları:
-[web_error_tracking.md](web_error_tracking.md), [web_fixed_sizes.md](web_fixed_sizes.md).
+[web_error_tracking.md](web_error_tracking.md), [web_fixed_sizes.md](web_fixed_sizes.md),
+[web_dynamic_sizes.md](web_dynamic_sizes.md).
 
 Son güncelleme: 25.12.2026
 
