@@ -335,7 +335,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   | add_2_calendar | [calendar_saver.dart](lib/product/package/calendar/calendar_saver.dart) | `.ics` indirir ([calendar_ics.dart](lib/product/package/calendar/calendar_ics.dart)) |
   | share / path_provider | [app_share.dart](lib/product/package/share/app_share.dart) | Web Share API; dosya bellekte (`XFile.fromData`) |
   | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
-| firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; izin yalnızca tarayıcıda Notification API varsa istenir (WEB-26) |
+  | firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; izin yalnızca tarayıcıda Notification API varsa istenir (WEB-26) |
 
   Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
   yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
