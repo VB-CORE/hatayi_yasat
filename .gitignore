@@ -15,6 +15,7 @@ package-lock.json
 .metadata
 
 firebase-export-*
+.firebase/
 
 *.g.dart
 *.gen.dart
@@ -110,3 +111,6 @@ mobile-emulator-kit/
 # Firebase CLI runtime leftovers
 firepit-log.txt
 firestore-debug.log
+
+# Serena MCP index
+.serena/
