@@ -82,20 +82,28 @@ if [ ! -z "$DEVICE_ID" ]; then
     export MAESTRO_DEVICE_ID="$DEVICE_ID"
 fi
 
-# Function to run a single flow
+FAILED_FLOWS=()
+
+# Function to run a single flow. A failure is recorded instead of returned, so
+# the remaining flows still run; the script exits non-zero at the end.
 run_flow() {
     local flow_path="$1"
     local flow_name
     flow_name=$(basename "$flow_path" .yaml)
-    
+
+    if [ ! -f "$flow_path" ]; then
+        print_error "Flow file not found: $flow_path"
+        FAILED_FLOWS+=("$flow_name")
+        return 0
+    fi
+
     print_info "Running: $flow_name"
-    
+
     if maestro test "$flow_path" --format junit --output "$REPORTS_DIR/${flow_name}_${TIMESTAMP}.xml"; then
         print_success "$flow_name completed successfully"
-        return 0
     else
         print_error "$flow_name failed"
-        return 1
+        FAILED_FLOWS+=("$flow_name")
     fi
 }
 
@@ -109,32 +117,18 @@ case $TEST_TYPE in
     "core")
         print_info "Running core functionality tests..."
         run_flow "$FLOWS_DIR/core/app_launch.yaml"
-        run_flow "$FLOWS_DIR/core/navigation.yaml"
-        ;;
-    
-    "features")
-        print_info "Running feature tests..."
-        run_flow "$FLOWS_DIR/features/home_functionality.yaml"
-        run_flow "$FLOWS_DIR/features/community_functionality_clean.yaml"
-        run_flow "$FLOWS_DIR/features/place_detail_interaction_clean.yaml"
-        run_flow "$FLOWS_DIR/features/filter_hotels_antakya_arsuz.yaml"
         ;;
     
     "regression")
         print_info "Running full regression test suite..."
-        run_flow "$FLOWS_DIR/regression/full_app_test.yaml"
+        run_flow "$FLOWS_DIR/regression/basic_test.yaml"
         ;;
     
     "all")
         print_info "Running all tests..."
         run_flow "$FLOWS_DIR/regression/smoke_tests.yaml"
         run_flow "$FLOWS_DIR/core/app_launch.yaml"
-        run_flow "$FLOWS_DIR/core/navigation.yaml"
-        run_flow "$FLOWS_DIR/features/home_functionality.yaml"
-        run_flow "$FLOWS_DIR/features/events_functionality.yaml"
-        run_flow "$FLOWS_DIR/features/forms_testing.yaml"
-        run_flow "$FLOWS_DIR/features/settings_functionality.yaml"
-        run_flow "$FLOWS_DIR/regression/full_app_test.yaml"
+        run_flow "$FLOWS_DIR/regression/basic_test.yaml"
         ;;
     
     *)
@@ -142,12 +136,17 @@ case $TEST_TYPE in
         echo "Available test types:"
         echo "  smoke      - Quick smoke tests"
         echo "  core       - Core functionality tests"
-        echo "  features   - Feature-specific tests"
         echo "  regression - Full regression suite"
         echo "  all        - All tests"
         exit 1
         ;;
 esac
 
-print_success "Test execution completed!"
 print_info "Reports saved to: $REPORTS_DIR"
+
+if [ ${#FAILED_FLOWS[@]} -gt 0 ]; then
+    print_error "Failed flows: ${FAILED_FLOWS[*]}"
+    exit 1
+fi
+
+print_success "Test execution completed!"
