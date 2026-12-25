@@ -169,8 +169,8 @@ final class _MerchantPhotoSlot extends StatelessWidget {
           child: ClipRRect(
             borderRadius: CustomRadius.medium,
             child: switch (currentPhoto) {
-              MerchantPhotoFile(:final file) => Image.file(
-                file,
+              MerchantPhotoFile(:final file) => Image.memory(
+                file.bytes,
                 fit: BoxFit.cover,
               ),
               MerchantPhotoUrl(:final url) => CustomNetworkImage(

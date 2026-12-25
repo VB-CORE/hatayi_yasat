@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/model/merchant_application_step.dart';
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/model/merchant_photo.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 final class MerchantApplicationState extends Equatable {
   const MerchantApplicationState({
@@ -48,7 +47,7 @@ final class MerchantApplicationState extends Equatable {
   final List<MerchantPhoto> photos;
   final String ownerName;
   final String phoneNumber;
-  final File? documentFile;
+  final PickedDocument? documentFile;
   final bool isKVKKChecked;
   final bool isCommentEnabled;
   final bool isSubmitting;
@@ -108,7 +107,7 @@ final class MerchantApplicationState extends Equatable {
     List<MerchantPhoto>? photos,
     String? ownerName,
     String? phoneNumber,
-    File? documentFile,
+    PickedDocument? documentFile,
     bool clearDocumentFile = false,
     bool? isKVKKChecked,
     bool? isCommentEnabled,

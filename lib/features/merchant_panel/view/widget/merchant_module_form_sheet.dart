@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +10,7 @@ import 'package:lifeclient/core/theme/app_text.dart';
 import 'package:lifeclient/features/merchant_panel/model/merchant_showcase_type_extension.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/model/enum/text_field/text_field_max_lengths.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/image/custom_network_image.dart';
 import 'package:lifeclient/product/utility/constants/app_constants.dart';
 import 'package:lifeclient/product/utility/constants/app_icon_sizes.dart';
@@ -23,7 +22,7 @@ import 'package:lifeclient/product/widget/general/index.dart';
 import 'package:lifeclient/product/widget/sheet/general_media_sheet.dart';
 import 'package:lifeclient/product/widget/text_field/custom_text_form_multi_field.dart';
 
-typedef MerchantModuleFormResult = (MerchantShowcaseModuleModel, File?);
+typedef MerchantModuleFormResult = (MerchantShowcaseModuleModel, PickedPhoto?);
 
 final class MerchantModuleFormSheet extends ConsumerStatefulWidget {
   const MerchantModuleFormSheet({
@@ -71,7 +70,7 @@ final class _MerchantModuleFormSheetState
   late DateTime? _endAt = widget.module?.endAt;
   late bool _isActive = widget.module?.isActive ?? true;
   late String? _imageUrl = widget.module?.imageUrl;
-  File? _imageFile;
+  PickedPhoto? _imageFile;
 
   @override
   void dispose() {
@@ -238,7 +237,7 @@ final class _MerchantModuleFormSheetState
                       width: double.infinity,
                       height: context.sized.dynamicHeight(0.16),
                       child: imageFile != null
-                          ? Image.file(imageFile, fit: BoxFit.cover)
+                          ? Image.memory(imageFile.bytes, fit: BoxFit.cover)
                           : CustomNetworkImage(
                               imageUrl: imageUrl,
                               fit: BoxFit.cover,

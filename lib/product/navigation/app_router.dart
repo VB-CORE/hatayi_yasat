@@ -39,7 +39,9 @@ import 'package:lifeclient/features/sub_feature/user_qr/view/user_qr_view.dart';
 import 'package:lifeclient/features/tourism/view/tourism_map_view.dart';
 import 'package:lifeclient/product/feature/onboarding/onboarding_availability_io.dart'
     if (dart.library.js_interop) 'package:lifeclient/product/feature/onboarding/onboarding_availability_web.dart';
+import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/navigation/auth_guard.dart';
+import 'package:lifeclient/product/widget/general/document_upload_gate.dart';
 import 'package:lifeclient/sub_feature/advertisement_board/views/advertisement_board_view.dart';
 import 'package:lifeclient/sub_feature/banned/banned_view.dart';
 import 'package:lifeclient/sub_feature/main_tab/main_tab_view.dart';
@@ -216,7 +218,10 @@ final class _MerchantApplicationRoute extends GoRouteData
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const MerchantApplicationView();
+      const DocumentUploadGate(
+        titleKey: LocaleKeys.merchantApplication_headerLabel,
+        child: MerchantApplicationView(),
+      );
 }
 
 final class _MerchantPendingRoute extends GoRouteData
@@ -272,7 +277,10 @@ final class ScholarShipRequestFormRoute extends GoRouteData
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const ScholarshipRequestForm();
+      const DocumentUploadGate(
+        titleKey: LocaleKeys.requestScholarship_title,
+        child: ScholarshipRequestForm(),
+      );
 }
 
 final class NotificationsRoute extends GoRouteData with $NotificationsRoute {

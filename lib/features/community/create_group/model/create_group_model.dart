@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 import 'package:life_shared/life_shared.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 
 final class CreateGroupModel extends Equatable {
   const CreateGroupModel({
@@ -14,7 +13,7 @@ final class CreateGroupModel extends Equatable {
   final String name;
   final GroupCategoryModel category;
   final String description;
-  final File? coverImageFile;
+  final PickedPhoto? coverImageFile;
 
   @override
   List<Object?> get props => [name, category, description, coverImageFile];

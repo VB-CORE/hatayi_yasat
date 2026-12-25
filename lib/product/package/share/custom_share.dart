@@ -42,6 +42,21 @@ final class CustomShare {
     if (box == null) return;
 
     final sharePositionOrigin = box.localToGlobal(Offset.zero) & box.size;
+    await shareImageBytes(
+      bytes: bytes,
+      fileName: fileName,
+      subject: subject,
+      sharePositionOrigin: sharePositionOrigin,
+    );
+  }
+
+  /// For callers without a widget; iPad needs [sharePositionOrigin].
+  static Future<void> shareImageBytes({
+    required Uint8List bytes,
+    required String fileName,
+    String? subject,
+    Rect? sharePositionOrigin,
+  }) async {
     final file = await const PlatformAppShare().toShareFile(bytes, fileName);
     if (file == null) return;
 

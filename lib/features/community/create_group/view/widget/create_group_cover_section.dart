@@ -3,7 +3,7 @@ part of '../create_group_view.dart';
 final class _CoverSection extends StatelessWidget {
   const _CoverSection({required this.imageFile, required this.onTap});
 
-  final File? imageFile;
+  final PickedPhoto? imageFile;
   final VoidCallback onTap;
 
   @override

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +6,7 @@ import 'package:lifeclient/features/sub_feature/forms/request_form.dart';
 import 'package:lifeclient/features/sub_feature/forms/scholarship_request/provider/scholarship_request_provider.dart';
 import 'package:lifeclient/features/sub_feature/forms/scholarship_request/view/scholarship_request_form.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/model/request_scholarship_model.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/dialog/index.dart';
@@ -19,7 +18,7 @@ mixin ScholarshipRequestFormMixin
   late final TextEditingController emailController = TextEditingController();
   late final TextEditingController phoneController = TextEditingController();
   late final TextEditingController bioController = TextEditingController();
-  File? selectedPdfFile;
+  PickedDocument? selectedPdfFile;
 
   // TODO(scholarship): This is a temporary solution. It should be removed after the KVKK checkbox is implemented.
   bool _isKvkkChecked = false;
@@ -57,14 +56,14 @@ mixin ScholarshipRequestFormMixin
     selectedPdfFile = null;
   }
 
-  void updatePdfFile(File? file) {
+  void updatePdfFile(PickedDocument? file) {
     selectedPdfFile = file;
   }
 
   /// Rejects the picked document before it reaches the form when it exceeds
   /// the same limit [ScholarshipRequestProvider] uploads with.
-  bool validatePdfSize(File file) {
-    if (file.lengthSync() <= FileSizes.small.toByte) return true;
+  bool validatePdfSize(PickedDocument file) {
+    if (file.fits(FileSizes.small)) return true;
     appProvider.showSnackbarMessage(
       LocaleKeys.requestScholarship_error_fileSizeError.tr(),
     );

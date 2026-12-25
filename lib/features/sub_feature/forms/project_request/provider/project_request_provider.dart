@@ -23,9 +23,8 @@ final class ProjectRequestProvider extends _$ProjectRequestProvider
     );
 
     final uuid = const Uuid().v4();
-    final bytes = await requestProjectModel.imageFile.readAsBytes();
     final uploadResponse = await storageService.uploadImage(
-      fileBytes: bytes,
+      fileBytes: requestProjectModel.imageFile.bytes,
       root: RootStorageName.pending,
       key: uuid,
     );

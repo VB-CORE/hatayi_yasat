@@ -81,7 +81,9 @@
     "picker": {
       "camera": "Kamera",
       "gallery": "Galeri",
-      "cropperTitle": "Düzenle"
+      "cropperTitle": "Düzenle",
+      "rotateLeft": "Sola döndür",
+      "rotateRight": "Sağa döndür"
     },
     "filter": {
       "districts": "İlçeler",
@@ -445,7 +447,9 @@
   },
   "fileUpload": {
     "upload": "Yükle",
-    "update": "Güncelle"
+    "update": "Güncelle",
+    "mobileOnlyTitle": "Mobil uygulamadan başvurun",
+    "mobileOnlyDescription": "Bu başvuru belge yüklemeyi gerektirir ve şimdilik yalnızca Hatayı Yaşat mobil uygulamasından gönderilebilir."
   },
   "favorite": {
     "title": "Favoriler",

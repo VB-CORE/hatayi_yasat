@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +11,7 @@ import 'package:lifeclient/features/sub_feature/forms/place_request/view/mixin/p
 import 'package:lifeclient/features/sub_feature/forms/place_request/view/place_request_form.dart';
 import 'package:lifeclient/features/sub_feature/forms/request_form.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/dialog/general_form_success_dialog.dart';
 
@@ -28,7 +27,7 @@ mixin PlaceRequestFormMixin
 
   CategoryModel? _selectedCategoryModel;
   LatLng? _selectedLocation;
-  File? _imageFile;
+  PickedPhoto? _imageFile;
   late RegionalCityModel _selectedRegionalCityModel;
   late RegionalTownModel _selectedRegionalTownModel;
   late RegionalTownSubItem? _selectedRegionalTownSubItem;
@@ -45,8 +44,9 @@ mixin PlaceRequestFormMixin
   @override
   void initState() {
     super.initState();
-    final productProviderState =
-        ref.read(ProjectDependencyItems.productProviderState);
+    final productProviderState = ref.read(
+      ProjectDependencyItems.productProviderState,
+    );
     categoryModels = productProviderState.categoryItems;
     regionalCityModels = productProviderState.regionalCityItems;
     _regionalTownModels = productProviderState.regionalTownItems;
@@ -96,7 +96,7 @@ mixin PlaceRequestFormMixin
     isKVKKCheckedNotifier.value = value;
   }
 
-  void onImageSelected(File value) {
+  void onImageSelected(PickedPhoto value) {
     _imageFile = value;
   }
 

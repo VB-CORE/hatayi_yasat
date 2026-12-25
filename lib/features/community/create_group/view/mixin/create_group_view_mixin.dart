@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +7,7 @@ import 'package:lifeclient/features/community/create_group/model/create_group_mo
 import 'package:lifeclient/features/community/create_group/provider/create_group_view_model.dart';
 import 'package:lifeclient/features/community/create_group/view/create_group_view.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
 import 'package:lifeclient/product/utility/constants/app_constants.dart';
 import 'package:lifeclient/product/utility/extension/file_size_extension.dart';
@@ -21,8 +20,8 @@ mixin CreateGroupViewMixin
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
 
-  File? _coverImageFile;
-  File? get coverImageFile => _coverImageFile;
+  PickedPhoto? _coverImageFile;
+  PickedPhoto? get coverImageFile => _coverImageFile;
 
   GroupCategoryModel? _selectedCategory;
   GroupCategoryModel? get selectedCategory => _selectedCategory;
@@ -55,7 +54,7 @@ mixin CreateGroupViewMixin
     final file = await PhotoPickerManager(context: context).pickPhoto(
       type: type,
     );
-    if (file == null) return;
+    if (file == null || !mounted) return;
     setState(() => _coverImageFile = file);
   }
 
@@ -78,7 +77,7 @@ mixin CreateGroupViewMixin
     }
 
     final coverImage = _coverImageFile;
-    if (coverImage != null && await coverImage.exceedsUploadLimit) {
+    if (coverImage != null && coverImage.exceedsUploadLimit) {
       appProvider.showSnackbarMessage(
         LocaleKeys.message_imageTooLarge.tr(args: [FileSizeX.uploadLimitLabel]),
       );

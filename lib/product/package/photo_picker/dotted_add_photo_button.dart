@@ -1,10 +1,9 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/model/constant/project_general_constant.dart';
+import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/photo_picker/add_photo_mixin.dart';
 import 'package:lifeclient/product/utility/decorations/colors_custom.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
@@ -12,7 +11,7 @@ import 'package:lifeclient/product/widget/border/dotted_border_custom.dart';
 
 class DottedAddPhotoButton extends StatefulWidget {
   const DottedAddPhotoButton({required this.onSelected, super.key});
-  final ValueChanged<File> onSelected;
+  final ValueChanged<PickedPhoto> onSelected;
   @override
   State<DottedAddPhotoButton> createState() => _DottedAddPhotoButtonState();
 }
@@ -74,13 +73,13 @@ class _EmptyAddPhoto extends StatelessWidget {
 class _FileImageWithUpdate extends StatelessWidget {
   const _FileImageWithUpdate({required this.onUpdateTap, required this.file});
   final VoidCallback onUpdateTap;
-  final File? file;
+  final PickedPhoto? file;
   @override
   Widget build(BuildContext context) {
     if (file == null) return const SizedBox.shrink();
     return Stack(
       children: [
-        Image.file(file!),
+        Image.memory(file!.bytes),
         Positioned(
           right: 0,
           bottom: 0,
