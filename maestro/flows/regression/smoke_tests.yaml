@@ -17,15 +17,14 @@ appId: com.hatayiyasat.app
 - assertVisible:
     text: "Mekan ara"
 
-# Exercise search field. Leaving it needs the back key, which only Android has
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn:
-          text: "Mekan ara"
-      - waitForAnimationToEnd
-      - back
+# Exercise search field. The keyboard is open here, so the Android back key
+# would only close it; the app bar button leaves the page on both platforms
+- tapOn:
+    text: "Mekan ara"
+- assertVisible:
+    text: "Temizle"
+- tapOn:
+    text: "Geri"
 
 # Check category chips; "Tümü" is the only one that does not come from Firestore
 - assertVisible:

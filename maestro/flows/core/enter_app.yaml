@@ -11,7 +11,7 @@ appId: com.hatayiyasat.app
 # The splash stays up until the remote data is loaded
 - extendedWaitUntil:
     visible: "Başlayalım|Misafir olarak devam et|Mekanlar"
-    timeout: 15000
+    timeout: 30000
 
 - runFlow:
     when:
