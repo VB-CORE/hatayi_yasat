@@ -36,7 +36,7 @@ jobs:
         run: flutter test
 
       - name: Run Web Tests
-        run: flutter test --platform chrome test/file_handling
+        run: flutter test --platform chrome test/file_handling test/product/package/firebase
 
       - name: Build Web
         run: flutter build web --release
