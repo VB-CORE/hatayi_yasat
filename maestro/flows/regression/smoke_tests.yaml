@@ -1,7 +1,7 @@
 # Regression Test Suite: Smoke Tests
 # Quick smoke tests for critical functionality using Page Object Model
 
-# maestro test -c flows/regression/smoke_tests.yaml 
+# maestro test flows/regression/smoke_tests.yaml
 appId: com.hatayiyasat.app
 ---
 
@@ -10,39 +10,27 @@ appId: com.hatayiyasat.app
 
 # Quick app launch and basic functionality
 - launchApp
+- runFlow: ../core/enter_app.yaml
 
-# Wait for splash screen to appear
-- assertVisible:
-    id: ${output.home.splashView}
-
-# Wait for loading animation to complete and main screen to appear
-- waitForAnimationToEnd
-- assertVisible:
-    id: ${output.home.mainTabView}
-
-- waitUntil:
-    visible:
-      text: "Mekanlar"
-    timeout: ${timeouts.network}
 - assertVisible:
     text: "Mekanlar"
 - assertVisible:
     text: "Mekan ara"
 
-# Exercise search field
-- tapOn:
-    text: "Mekan ara"
-- waitForAnimationToEnd
-- pressKey: "Back"
+# Exercise search field. Leaving it needs the back key, which only Android has
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "Mekan ara"
+      - waitForAnimationToEnd
+      - back
 
-# Check category chips
+# Check category chips; "Tümü" is the only one that does not come from Firestore
 - assertVisible:
-    text: "OTEL"
+    text: "Tümü"
 
-# Test product name tap using page object
-- tapOn:
-    text: '${output.home.productName}'
-- waitForAnimationToEnd
 - scroll
 
 

@@ -1,0 +1,27 @@
+# Core Flow: Enter App
+# Brings a launched app to the main tab from whatever state the device is in:
+# clean install (onboarding + login), login only, or already past both.
+# The caller loads the page objects and launches the app.
+#
+# The app always starts in Turkish (CoreLocalize.startLocale), so the texts
+# below come from assets/translations/tr.json.
+
+appId: com.hatayiyasat.app
+---
+# The splash stays up until the remote data is loaded
+- extendedWaitUntil:
+    visible: "Başlayalım|Misafir olarak devam et|Mekanlar"
+    timeout: 15000
+
+- runFlow:
+    when:
+      visible: "Başlayalım"
+    file: "./handle_onboarding.yaml"
+
+- runFlow:
+    when:
+      visible: "Misafir olarak devam et"
+    file: "./handle_login.yaml"
+
+- assertVisible:
+    id: ${output.common.mainTabView}

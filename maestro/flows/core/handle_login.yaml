@@ -1,0 +1,8 @@
+# Core Flow: Handle Login
+# Skips the login screen by continuing as a guest
+
+appId: com.hatayiyasat.app
+---
+- tapOn: "Misafir olarak devam et"
+- waitForAnimationToEnd
+- assertNotVisible: "Misafir olarak devam et"
