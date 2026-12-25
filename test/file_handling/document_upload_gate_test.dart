@@ -33,6 +33,7 @@ void main() {
       FilePickerManager.overridePlatform(
         FakeDocumentHandler(isUploadSupported: isSupported),
       );
+      addTearDown(FilePickerManager.resetPlatform);
       var isFormStarted = false;
 
       await tester.pumpWidget(

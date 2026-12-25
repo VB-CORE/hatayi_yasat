@@ -17,6 +17,9 @@ final class FilePickerManager {
   static void overridePlatform(DocumentHandler platform) =>
       _platform = platform;
 
+  @visibleForTesting
+  static void resetPlatform() => _platform = const PlatformDocumentHandler();
+
   /// False where [upload] always fails; check it before any other upload of the
   /// same form, otherwise those files are left orphaned in Storage.
   static bool get isUploadSupported => _platform.isUploadSupported;
