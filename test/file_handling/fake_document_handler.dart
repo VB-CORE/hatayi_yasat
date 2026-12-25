@@ -4,11 +4,6 @@ import 'package:lifeclient/product/model/picked_item.dart';
 import 'package:lifeclient/product/package/file_picker/document_handler.dart';
 
 final class FakeDocumentHandler implements DocumentHandler {
-  FakeDocumentHandler({required this.isUploadSupported});
-
-  @override
-  final bool isUploadSupported;
-
   int uploadCalls = 0;
 
   @override

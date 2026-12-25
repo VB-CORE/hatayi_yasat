@@ -56,7 +56,6 @@ void main() {
         size: FileSizes.small,
       );
 
-      expect(const PlatformDocumentHandler().isUploadSupported, isTrue);
       expect(result.dataOrNull, 'scholarship/key');
       expect(storage.file?.path, '/tmp/a.pdf');
       expect(storage.size, FileSizes.small);

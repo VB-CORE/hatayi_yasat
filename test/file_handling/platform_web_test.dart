@@ -3,11 +3,14 @@ library;
 
 import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
+// The plugin does not export its platform interface.
+// ignore: implementation_imports
+import 'package:file_picker/src/platform/file_picker_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/package/file_picker/document_handler_web.dart';
-import 'package:lifeclient/product/package/file_picker/file_picker_manager.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_pick_support_web.dart';
 import 'package:lifeclient/product/model/picked_item.dart';
 
@@ -44,6 +47,28 @@ final class _RecordingStorage implements CustomStorageService {
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       fail('unexpected storage call: ${invocation.memberName}');
+}
+
+final class _FakeFilePicker extends FilePickerPlatform {
+  _FakeFilePicker(this.file);
+
+  final PlatformFile file;
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    void Function(FilePickerStatus)? onFileLoading,
+    int compressionQuality = 0,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+    bool cancelUploadOnWindowBlur = true,
+  }) async => FilePickerResult([file]);
 }
 
 Future<StorageResult<String>> _upload(
@@ -106,8 +131,19 @@ void main() {
     );
   });
 
-  test('the real web wiring keeps document forms on', () {
-    expect(FilePickerManager.isUploadSupported, isTrue);
+  test('web pick carries the file content', () async {
+    final bytes = Uint8List.fromList([1, 2, 3]);
+    final original = FilePickerPlatform.instance;
+    addTearDown(() => FilePickerPlatform.instance = original);
+    FilePickerPlatform.instance = _FakeFilePicker(
+      PlatformFile(path: 'blob:a', name: 'a.pdf', size: 3, bytes: bytes),
+    );
+
+    final document = await const PlatformDocumentHandler().pick(['pdf']);
+
+    expect(document?.bytes, same(bytes));
+    expect(document?.name, 'a.pdf');
+    expect(document?.size, 3);
   });
 
   test('web has no lost camera session to recover', () async {

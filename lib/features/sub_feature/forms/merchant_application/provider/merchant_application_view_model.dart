@@ -230,7 +230,6 @@ final class MerchantApplicationViewModel extends _$MerchantApplicationViewModel
   ) async {
     final deviceId = ref.read(appProviderState).deviceID;
     if (deviceId.isEmpty) return null;
-    if (!FilePickerManager.isUploadSupported) return null;
 
     final images = await _uploadImages(model);
     if (images == null) return null;
