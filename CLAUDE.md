@@ -294,15 +294,10 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   ```
   `dart:io`, `dart:isolate`, `dart:js_interop` ve `package:web` yeni kodda
   yalnızca bu `_io`/`_web` dosyalarında import edilir.
-- **Mevcut istisnalar / bekliyor**: bu kural yeni koddan önce yazılmış dosyaları
-  bağlamaz; §3'teki toplu migrasyon yapılmama politikası burada da geçerlidir —
-  bir dosyaya zaten dokunuyorsan çevirmek serbest, taramaya çıkıp mevcut
-  dosyaları toplu değiştirmek değil. `File` için `dart:io` import eden ~37
-  mevcut dosya (view, viewmodel, model, widget ve yardımcılar; form, community, merchant, foto/dosya seçici
-  akışları — örn. `merchant_application_view.dart`,
-  `group_wall_view_model.dart`) bu kuraldan öncedir, **bekliyor (WEB-40, #513)**.
-  Aynı kapsamda `photo_picker_manager.dart`'taki `Platform.isAndroid` de
-  mevcut istisnadır.
+- **Seçilen dosyalar** `File` değil [picked_file.dart](lib/product/package/picked_file/picked_file.dart)
+  tipleriyle taşınır: `PickedPhoto` (kırpılmış + sıkıştırılmış byte'lar,
+  `Image.memory` ile gösterilir) ve `PickedDocument` (path + ad + boyut). Boyut
+  sınırı `fits(FileSizes.x)` ile kontrol edilir (WEB-40, #513).
   `google_sign_in_service.dart` ve `apple_sign_in_service.dart` `dart:io`
   import eder ama ihlal değildir: yalnızca `sign_in_strategy_io.dart` üzerinden
   erişilirler, io tarafının bir parçasıdırlar. `firebase_options.dart` üretilmiş
@@ -352,8 +347,9 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 | FCM topic aboneliği | Desteklenmiyor | WEB-26 (bekliyor) |
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Desteklenmiyor | WEB-24 (bekliyor) |
-| PDF görüntüleme (syncfusion) | Desteklenmiyor | ticket yok |
-| Foto kırpma (image_cropper) | Web ayarları eksik | WEB-40 (bekliyor) |
+| PDF önizleme (syncfusion) | Kullanılmaz; seçilen belge yeni sekmede açılır | ticket yok |
+| Belge (PDF) yükleme | Desteklenmiyor: life_shared `uploadFile` yalnızca `dart:io` `File` alıyor; burs ve esnaf başvurusu web'den gönderilemez | WEB-40 (bekliyor) |
+| Foto kırpma (image_cropper) | Çalışır; Cropper.js 1.6.2 `web/cropperjs/` altından yüklenir (v2 uyumsuz) | WEB-40 |
 | Onboarding | Gösterilmez; splash doğrudan login/ana sayfaya geçer, `/onboard` login'e yönlenir ([onboarding_availability.dart](lib/product/feature/onboarding/onboarding_availability.dart)) | ticket yok |
 
 ### App Check (web)
