@@ -727,15 +727,13 @@ cd maestro
 
 **Test Types**:
 - `smoke` (default): quick smoke suite — `flows/regression/smoke_tests.yaml`
-- `core`: core functionality — app launch and navigation
-- `features`: feature-specific flows
-- `regression`: full regression suite
+- `core`: app launch — `flows/core/app_launch.yaml`
+- `regression`: clean install through onboarding, guest login and the bottom tabs —
+  `flows/regression/basic_test.yaml` (clears the app's data on the device)
 - `all`: all of the above
 
-> The flow library is still being filled in. Today only `flows/core/` and
-> `flows/regression/` contain checked-in flows, so `smoke` is the type that runs end to end.
-> The other types reference flow files that are not in the repository yet and will report
-> missing-file errors for those steps.
+If a flow fails, the remaining ones still run; the script lists the failed flows at the end
+and exits with a non-zero code.
 
 **Examples**:
 ```bash

@@ -9,7 +9,7 @@
 
 ### 2. Maestro Page Objects
 - JS files in `/elements/` define page object mappings
-- Variables like `${output.home.splashView}` reference Flutter keys
+- Variables like `${output.common.mainTabView}` reference Flutter keys
 - Structure: `output.[page].[element] = "flutter_key"`
 
 ### 3. Test Flow Structure
@@ -19,21 +19,21 @@
 
 # Use in tests
 - assertVisible:
-    id: ${output.home.mainTabView}
+    id: ${output.common.mainTabView}
 ```
 
 ## Current Page Objects
 
-### Home Page (`/elements/home.js`)
+### Common (`/elements/common.js`)
 ```javascript
-output.home = {
-  splashView: "splashView",
+output.common = {
   mainTabView: "mainTabView",
-  placeCard: {
-    hermes: ".*place_grid_card_Hermes.*",
-    cardContainer: "place_grid_card"
-  },
-  productName: ".*Hermes.*"
+  bottomBar: {
+    homeTab: "homeTab",
+    communityTab: "communityTab",
+    memoriesTab: "memoriesTab",
+    favoriteTab: "favoriteTab"
+  }
 }
 ```
 
@@ -67,11 +67,9 @@ output.pageName = {
 maestro/
 ├── elements/
 │   ├── loadElements.yaml  # Loads all JS files
-│   ├── home.js           # Home page objects
-│   ├── nav.js            # Navigation objects
 │   └── common.js         # Common UI elements
 ├── flows/
-│   ├── features/         # Feature-specific tests
-│   └── regression/       # Smoke tests
+│   ├── core/             # App launch and shared steps (onboarding, login)
+│   └── regression/       # Smoke and basic tests
 └── run_tests.sh          # Test runner script
 ```
