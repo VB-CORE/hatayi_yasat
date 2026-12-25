@@ -1,18 +1,12 @@
-import 'dart:js_interop';
-import 'dart:js_interop_unsafe';
-
 import 'package:lifeclient/product/package/firebase/messaging/push_messaging.dart';
-import 'package:web/web.dart' as web;
 
 final class PlatformPushMessaging implements PushMessaging {
   const PlatformPushMessaging();
 
+  /// Not asked until web push exists (#508): this runs at startup without a
+  /// user gesture, which browsers block or penalise.
   @override
-  Future<void> requestPermission() async {
-    // Some browsers (e.g. iOS Safari tabs) have no Notification API at all.
-    if (!globalContext.has('Notification')) return;
-    await web.Notification.requestPermission().toDart;
-  }
+  Future<void> requestPermission() async {}
 
   /// The web FCM SDK cannot subscribe to topics.
   @override

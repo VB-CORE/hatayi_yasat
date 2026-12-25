@@ -64,25 +64,42 @@ final class _LoginViewState extends ConsumerState<LoginView>
                 ),
                 child: Padding(
                   padding: const PagePadding.horizontalSymmetric(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const EmptyBox.largeXHeight(),
-                      const _LoginAppHeader(),
-                      const Spacer(),
-                      const _LoginHeroText(),
-                      const EmptyBox(height: WidgetSizes.spacingXxl3),
-                      _GoogleSignInButtonConsumer(onTap: onGoogleSignIn),
-                      const EmptyBox.middleHeight(),
-                      if (isAppleSignInAvailable) ...[
-                        _AppleSignInButtonConsumer(onTap: onAppleSignIn),
-                        const EmptyBox.middleHeight(),
-                      ],
-                      _LoginGuestButton(onTap: onGuestTap),
-                      const EmptyBox.middleHeight(),
-                      const _LoginLegalText(),
-                      const EmptyBox.largeHeight(),
-                    ],
+                  // Scrolls only on screens too short for the content;
+                  // elsewhere the column keeps the full height for Spacer.
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: constraints.maxHeight,
+                        ),
+                        child: IntrinsicHeight(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const EmptyBox.largeXHeight(),
+                              const _LoginAppHeader(),
+                              const Spacer(),
+                              const _LoginHeroText(),
+                              const EmptyBox(height: WidgetSizes.spacingXxl3),
+                              _GoogleSignInButtonConsumer(
+                                onTap: onGoogleSignIn,
+                              ),
+                              const EmptyBox.middleHeight(),
+                              if (isAppleSignInAvailable) ...[
+                                _AppleSignInButtonConsumer(
+                                  onTap: onAppleSignIn,
+                                ),
+                                const EmptyBox.middleHeight(),
+                              ],
+                              _LoginGuestButton(onTap: onGuestTap),
+                              const EmptyBox.middleHeight(),
+                              const _LoginLegalText(),
+                              const EmptyBox.largeHeight(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

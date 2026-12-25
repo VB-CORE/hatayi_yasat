@@ -91,6 +91,7 @@ void main() {
 
   Future<UserApplicationModel?> submit(FakeDocumentHandler handler) async {
     FilePickerManager.overridePlatform(handler);
+    addTearDown(FilePickerManager.resetPlatform);
     final subscription = container.listen(
       merchantApplicationViewModelProvider,
       (_, _) {},
