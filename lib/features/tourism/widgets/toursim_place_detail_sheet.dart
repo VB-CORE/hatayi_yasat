@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/package/image/custom_network_image.dart';
+import 'package:lifeclient/product/package/maps/map_overlay_io.dart'
+    if (dart.library.js_interop) 'package:lifeclient/product/package/maps/map_overlay_web.dart';
 import 'package:lifeclient/product/widget/text/title_description_text.dart';
 
 final class ToursimPlaceDetailSheet extends StatelessWidget {
@@ -18,7 +20,9 @@ final class ToursimPlaceDetailSheet extends StatelessWidget {
           top: Radius.circular(WidgetSizes.spacingL),
         ),
       ),
-      builder: (context) => ToursimPlaceDetailSheet(model: model),
+      builder: (context) => const PlatformMapOverlay().wrap(
+        child: ToursimPlaceDetailSheet(model: model),
+      ),
     );
   }
 

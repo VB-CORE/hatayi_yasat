@@ -3,7 +3,8 @@
 Bu dosya web tarafının tek referansı: yayın akışı, App Check, hosting başlıkları,
 domain ve build notları. İş takibi EPIC [#535](https://github.com/VB-CORE/hatayi_yasat/issues/535)
 ve `WEB-*` issue'larında; burada yalnızca kalıcı bilgi tutulur. Ayrıntı notları:
-[web_error_tracking.md](web_error_tracking.md), [web_fixed_sizes.md](web_fixed_sizes.md).
+[web_error_tracking.md](web_error_tracking.md), [web_fixed_sizes.md](web_fixed_sizes.md),
+[web_dynamic_sizes.md](web_dynamic_sizes.md).
 
 Son güncelleme: 25.12.2026
 
@@ -95,6 +96,18 @@ tek eksik yukarıdaki kayıttır.
 > Anahtar olmadan enforcement açmak web'i kırar: her istek `permission-denied`
 > döner. Enforcement, web App Check doğrulanmadan açılmaz.
 
+## 3.1 Google Maps (web)
+
+- Key build sırasında `MAPS_WEB_API_KEY` ile verilir:
+  `MAPS_WEB_API_KEY=... bash scripts/web_build.sh` (yerelde
+  `flutter run -d chrome --dart-define-from-file=.env`).
+- Key tarayıcıya inen pakette görünür; GCP'de HTTP referrer ve API kısıtlaması
+  verilmeli. Repoya yazılmaz.
+- Key yoksa, script yüklenemezse ya da 5 sn içinde gelmezse harita yerine
+  "kullanılamıyor" bilgisi gösterilir. Konum seçici bu durumda konum döndürmez,
+  bu yüzden konum isteyen formlar web'de gönderilemez.
+- **Deploy Web** workflow'u bu değişkeni henüz geçirmiyor.
+
 ## 4. Hosting başlıkları ve cache
 
 `firebase.json` → `hosting[0].headers`, `**` kuralı:
@@ -113,6 +126,11 @@ tek eksik yukarıdaki kayıttır.
 - CSP **report-only**. Zorunlu moda alınması için `script-src 'unsafe-inline'`
   (FlutterFire'ın enjekte ettiği `ff_trigger_firebase_*` yükleyicileri) ve
   `'wasm-unsafe-eval'` (CanvasKit) gerekir; bunlar kalkmadan enforce edilmemeli.
+- Google Maps origin'leri Google'ın
+  [Maps JavaScript API CSP](https://developers.google.com/maps/documentation/javascript/content-security-policy)
+  allowlist örneğinden gelir. Aynı örnek `script-src`'de `'unsafe-eval'` ve
+  `'unsafe-inline'` de ister; ikisi de başlığa **eklenmedi**. Enforce öncesi karar
+  verilmeli ve harita açıkken konsolda CSP ihlali kalmadığı doğrulanmalı.
 - Flutter dosya adlarına içerik hash'i koymadığı için `main.dart.js` ve asset'ler
   sabit adlıdır. Bu yüzden varsayılan `Cache-Control: no-cache`'tir; sabit adlı bir
   dosyaya `immutable` verilmez. Yalnızca `/icons/**` ve `/favicon.png` bir gün

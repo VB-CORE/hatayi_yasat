@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kartal/kartal.dart';
 import 'package:lifeclient/core/dependency/project_dependency_items.dart';
 import 'package:lifeclient/core/theme/app_colors.dart';
 import 'package:lifeclient/core/theme/app_spacing.dart';
@@ -11,6 +10,7 @@ import 'package:lifeclient/features/auth/view_model/auth_view_model.dart';
 import 'package:lifeclient/features/main/profile/view/widget/header/profile_statics.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/navigation/app_router.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 import 'package:lifeclient/product/widget/circle_avatar/custom_user_avatar.dart';
 
 final class ProfileAuthenticatedHeader extends ConsumerWidget {
@@ -26,7 +26,7 @@ final class ProfileAuthenticatedHeader extends ConsumerWidget {
         (state) => state.favoritePlaces.length,
       ),
     );
-    final avatarRadius = context.sized.dynamicWidth(.1);
+    final avatarRadius = context.webCappedWidth(.1);
 
     return Column(
       mainAxisSize: MainAxisSize.min,

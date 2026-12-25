@@ -11,6 +11,10 @@ final class WebLayoutScope extends InheritedWidget {
 
   final bool isSidebarVisible;
 
+  /// True only under `WebShell`, so never in the mobile apps.
+  static bool isPresent(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<WebLayoutScope>() != null;
+
   static bool hasSidebar(BuildContext context) =>
       context
           .dependOnInheritedWidgetOfExactType<WebLayoutScope>()

@@ -39,7 +39,7 @@ final class _SummaryHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final imageSize = context.sized.dynamicWidth(.15);
+    final imageSize = context.webCappedWidth(.15);
     final hasTown = town.ext.isNotNullOrNoEmpty;
 
     return Row(

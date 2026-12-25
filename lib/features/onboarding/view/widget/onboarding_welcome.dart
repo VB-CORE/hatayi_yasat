@@ -54,7 +54,7 @@ final class WelcomeHeader extends StatelessWidget {
                   child: Padding(
                     padding: const PagePadding.allVeryLow(),
                     child: Assets.icons.icAppTransparent.image(
-                      height: context.sized.dynamicWidth(.25),
+                      height: context.webCappedWidth(.25),
                     ),
                   ),
                 ),

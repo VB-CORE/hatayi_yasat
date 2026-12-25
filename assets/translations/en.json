@@ -67,6 +67,9 @@
     "tryAgain": "Try again"
   },
   "component": {
+    "map": {
+      "unavailable": "The map is not available right now."
+    },
     "mapPicker": {
       "title": "Select your location",
       "selectedLocationSave": "Save for your selection",

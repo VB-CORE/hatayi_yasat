@@ -226,8 +226,9 @@ final class _PlaceDetailViewState extends ConsumerState<PlaceDetailView>
 - Padding: `PagePadding.*` (örn. `PagePadding.defaultPadding()`, `vertical12Symmetric()`). Ham `EdgeInsets` yasak.
 - Dikey boşluk: `EmptyBox.*` (`smallHeight`/`middleHeight`/`largeHeight`) veya `VerticalSpace.*`.
 - Ölçek: `WidgetSizes.spacing*` (life_shared). Hardcoded piksel yasak.
-- Responsive: `context.sized.dynamicHeight/Width(...)` (mevcut kullanım). Web'de bu
-  API'lerin durumu kesinleşmedi, bkz. §9 Web → Layout (bekliyor WEB-12).
+- **Yeni `context.sized.dynamicHeight/Width(...)` kullanımı yasak.** `WidgetSizes.*`,
+  `LayoutBuilder` / `Expanded` / `AspectRatio` kullanılır. Mevcut kullanımlar donmuş
+  tabandır, bkz. §9 Web → Layout.
 
 ### Radius
 - `CustomRadius.*` ([custom_radius.dart](lib/product/utility/decorations/custom_radius.dart)):
@@ -341,6 +342,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
   | file_picker / syncfusion_flutter_pdfviewer | [document_handler.dart](lib/product/package/file_picker/document_handler.dart), wrapper `FilePickerManager` | Seçilen belge yeni sekmede açılır; yükleme yok, form yerine `DocumentUploadGate` bilgisi (WEB-40) |
   | image_cropper | [photo_pick_support.dart](lib/product/package/photo_picker/photo_pick_support.dart), wrapper `PhotoPickerManager` | Cropper.js dialog'u (`web/cropperjs/`) |
+  | firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; izin yalnızca tarayıcıda Notification API varsa istenir (WEB-26) |
 
   Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
   yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
@@ -355,9 +357,9 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 |---|---|---|
 | Crashlytics | Hatalar Analytics `app_error` event'i olarak raporlanır, bkz. [web_error_tracking.md](docs/web_error_tracking.md) | WEB-35 |
 | App Check | Aktif: build'e `RECAPTCHA_ENTERPRISE_SITE_KEY` verilirse reCAPTCHA Enterprise, verilmezse kapalı | ticket yok |
-| FCM topic aboneliği | Desteklenmiyor | WEB-26 (bekliyor) |
+| FCM topic aboneliği | No-op (`push_messaging.dart` facade'ı) | WEB-26 (bekliyor) |
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
-| Google Maps | Desteklenmiyor | WEB-24 (bekliyor) |
+| Google Maps | Destekleniyor; konum (my-location) kapalı, `liteMode` yok sayılır. Key `MAPS_WEB_API_KEY` ile verilir; key yoksa ya da script 5 sn içinde yüklenmezse `MapsSupport.isAvailable` `false` olur ve harita yerine `MapUnavailableView` gösterilir. **HTTP referrer kısıtlaması yok, domain belli olunca eklenecek (bekliyor)** | WEB-24 |
 | PDF önizleme (syncfusion) | Kullanılmaz; seçilen belge yeni sekmede açılır | WEB-40 (#513) |
 | Belge (PDF) yükleme | Desteklenmiyor; burs ve esnaf başvurusu formu yerine mobil uygulamaya yönlendiren bilgi gösterilir ([document_upload_gate.dart](lib/product/widget/general/document_upload_gate.dart)) | WEB-40 (#513): yalnızca bu bekliyor, life_shared'e byte ile belge yükleme API'si gerekiyor |
 | Foto kırpma (image_cropper) | Çalışır; Cropper.js 1.6.2 `web/cropperjs/` altından yüklenir (v2 uyumsuz) | WEB-40 (#513) |
@@ -428,8 +430,13 @@ Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya 
   olanlar açık kalır). Odak dışı kalması şart: pencereye dönüldüğünde Flutter odağı
   traversal'daki ilk widget'a verir; sidebar odaklanabilir kalırsa Esc açık
   sheet'e ulaşmaz (WEB-13, #491).
-- §6'daki `context.sized.dynamicHeight/Width(...)` önerisi için yeni bir yasak
-  henüz kesinleşmedi — **bekliyor (WEB-12)**.
+- §6 yasağını CI korur: [check_dynamic_sizes.sh](scripts/check_dynamic_sizes.sh)
+  `lib/` içindeki `dynamic*` / `webCapped*` / `webFloored*` sayısı tabandan farklıysa
+  düşer; azaltan PR tabanı da indirir. `WebShell` `MediaQuery.size`'ı karta daraltır; eski bir
+  kullanım geniş ya da kısa pencerede bozulursa
+  [web_size_extension.dart](lib/product/utility/extension/web_size_extension.dart)
+  ile sınırlanır (mobil uygulamada oran değişmez). Denetim:
+  [docs/web_dynamic_sizes.md](docs/web_dynamic_sizes.md).
 
 ### Metin seçimi, sağ tık ve ölçek (WEB-28, #503)
 
@@ -495,6 +502,11 @@ Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya 
 
 ### Geliştirme
 
+- Google Maps web key'i repoya girmez: kök dizindeki `.env` (gitignore'da)
+  dosyasına `MAPS_WEB_API_KEY=...` yazılır, `--dart-define-from-file=.env` ile
+  verilir; script [maps_support_web.dart](lib/product/package/maps/maps_support_web.dart)
+  içinde yüklenir. Key yoksa script yüklenmez, build yine geçer (CI).
+  Key derlenmiş JS'te görünür; asıl koruma GCP'deki referrer kısıtlamasıdır.
 - `flutter run -d chrome`. Sabit bir `--web-port` henüz yok — **bekliyor (WEB-30)**;
   port seçilince Google OAuth JS origin ve Storage CORS allowlist'lerine de
   eklenmesi gerekir.
