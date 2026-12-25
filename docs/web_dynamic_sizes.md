@@ -50,7 +50,7 @@ Kararlar: **Düzeltildi** · **Kalır** (web'de kırılma yok, en fazla oran ola
 | `product/widget/speed_dial/custom_speed_dial.dart (genişlik)` | 1 | Düzeltildi | 460px menü düğmesi; `webCappedWidth` |
 | `product/widget/general/qr_image/general_qr_image.dart` | 1 | Düzeltildi | QR 538px, kısa pencereye sığmıyordu; `webCappedWidth` |
 | `features/sub_feature/user_qr/view/user_qr_view.dart` | 1 | Düzeltildi | QR ortasındaki logo, QR ile aynı referans |
-| `product/widget/divider/sheet_gap_divider.dart` | 2 | Düzeltildi | 768px oranı 640px sheet'te tutamacı 26px'e indiriyordu; web'de sheet genişliği (`LayoutBuilder`) |
+| `product/widget/divider/sheet_gap_divider.dart` | 2 | Düzeltildi | 768px oranı 640px sheet'te tutamacı 26px'e indiriyordu; web'de sheet genişliği (`LayoutBuilder`); mobilde oran yine ekran genişliğinden (`MediaQuery.sizeOf`) hesaplanır |
 | `product/widget/card/event_card.dart` | 1 | Düzeltildi | Kısa pencerede taşma; `webFlooredHeight` |
 | `features/main/event/view/widget/event_grid_builder.dart` | 1 | Düzeltildi | Aynı taşma; `EventCard.gridExtent` |
 | `features/community/groups/view/widget/group_card.dart (yükseklik)` | 1 | Düzeltildi | Sabit yükseklikte metin + rozetler; `webFlooredHeight` |
@@ -97,9 +97,30 @@ Toplam 64: 13 düzeltildi, 45 kalır, 6 mobil.
 
 ## CI koruması
 
-[check_dynamic_sizes.sh](../scripts/check_dynamic_sizes.sh), `dynamic*` / `webCapped*` /
-`webFloored*` çağrılarını sayar; taban **62** (`sheet_gap_divider`'ın iki kullanımı kalktı).
-Sınırlanan kullanımlar sayıda kalır, böylece helper'lar yeni kod için kaçış yolu olmaz.
+[check_dynamic_sizes.sh](../scripts/check_dynamic_sizes.sh) sayı tabandan **farklıysa** düşer:
+artış yasaktır, azaltan da aynı PR'da `BASELINE`'ı indirir. Taban **62**.
+
+**Saydığı:** `lib/` altındaki `.dart` dosyalarında `dynamicWidth(`, `dynamicHeight(`,
+`webCappedWidth(`, `webFlooredHeight(`
+çağrıları (helper dosyası hariç, `//` ile başlayan satırlar atlanır). Sınırlanan
+kullanımlar sayıda kalır, böylece helper'lar yeni kod için kaçış yolu olmaz.
+
+64'ten 62'ye iniş `sheet_gap_divider`'dandır: iki kullanım kaldırılmadı, `LayoutBuilder`
+içine taşındı. Mobilde hâlâ ekran genişliğinin oranıdır, yalnızca artık sayılmıyor.
+
+**Saymadığı:** elle yazılan viewport oranları (`MediaQuery.sizeOf(context).height * f`,
+`context.sized.height * f` ve benzerleri). Bunlar §6 yasağının ruhuna aykırıdır ama CI
+yakalamaz, review'da bakılır. Bu denetimin **kapsamında da değildi**; mevcut örnekler:
+
+| Dosya (`lib/` altında) | Oran |
+|---|---|
+| `features/main/home/view/widget/home_place_area.dart` | yükseklik × 0.24 (`mainAxisExtent`) |
+| `features/sub_feature/favorite/view/widget/favorite_list_builder.dart` | yükseklik × 0.21 (`mainAxisExtent`) |
+| `features/main/home/view/widget/place_filter_sheet.dart` | yükseklik × 0.92 |
+| `features/place_detail/view/widget/place_address_card.dart` | yükseklik × 0.18 |
+| `product/widget/dialog/pdf_preview_dialog.dart` | yükseklik × 0.6 |
+| `product/widget/sheet/detail_sheet.dart` | yükseklik × `_maxHeightFactor` |
+| `product/widget/spacer/dynamic_horizontal_spacer.dart` | genişlik × yüzde |
 
 ## Bilinen sınır
 

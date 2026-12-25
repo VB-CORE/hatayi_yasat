@@ -423,8 +423,8 @@ Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya 
   traversal'daki ilk widget'a verir; sidebar odaklanabilir kalırsa Esc açık
   sheet'e ulaşmaz (WEB-13, #491).
 - §6 yasağını CI korur: [check_dynamic_sizes.sh](scripts/check_dynamic_sizes.sh)
-  `lib/` içindeki `dynamic*` / `webCapped*` / `webFloored*` sayısı tabanı aşarsa düşer.
-  Taban yalnızca aşağı iner. `WebShell` `MediaQuery.size`'ı karta daraltır; eski bir
+  `lib/` içindeki `dynamic*` / `webCapped*` / `webFloored*` sayısı tabandan farklıysa
+  düşer; azaltan PR tabanı da indirir. `WebShell` `MediaQuery.size`'ı karta daraltır; eski bir
   kullanım geniş ya da kısa pencerede bozulursa
   [web_size_extension.dart](lib/product/utility/extension/web_size_extension.dart)
   ile sınırlanır (mobil uygulamada oran değişmez). Denetim:
