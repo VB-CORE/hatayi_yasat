@@ -226,8 +226,9 @@ final class _PlaceDetailViewState extends ConsumerState<PlaceDetailView>
 - Padding: `PagePadding.*` (örn. `PagePadding.defaultPadding()`, `vertical12Symmetric()`). Ham `EdgeInsets` yasak.
 - Dikey boşluk: `EmptyBox.*` (`smallHeight`/`middleHeight`/`largeHeight`) veya `VerticalSpace.*`.
 - Ölçek: `WidgetSizes.spacing*` (life_shared). Hardcoded piksel yasak.
-- Responsive: `context.sized.dynamicHeight/Width(...)` (mevcut kullanım). Web'de bu
-  API'lerin durumu kesinleşmedi, bkz. §9 Web → Layout (bekliyor WEB-12).
+- **Yeni `context.sized.dynamicHeight/Width(...)` kullanımı yasak.** `WidgetSizes.*`,
+  `LayoutBuilder` / `Expanded` / `AspectRatio` kullanılır. Mevcut kullanımlar donmuş
+  tabandır, bkz. §9 Web → Layout.
 
 ### Radius
 - `CustomRadius.*` ([custom_radius.dart](lib/product/utility/decorations/custom_radius.dart)):
@@ -421,8 +422,13 @@ Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya 
   olanlar açık kalır). Odak dışı kalması şart: pencereye dönüldüğünde Flutter odağı
   traversal'daki ilk widget'a verir; sidebar odaklanabilir kalırsa Esc açık
   sheet'e ulaşmaz (WEB-13, #491).
-- §6'daki `context.sized.dynamicHeight/Width(...)` önerisi için yeni bir yasak
-  henüz kesinleşmedi — **bekliyor (WEB-12)**.
+- §6 yasağını CI korur: [check_dynamic_sizes.sh](scripts/check_dynamic_sizes.sh)
+  `lib/` içindeki `dynamic*` / `webCapped*` / `webFloored*` sayısı tabanı aşarsa düşer.
+  Taban yalnızca aşağı iner. `WebShell` `MediaQuery.size`'ı karta daraltır; eski bir
+  kullanım geniş ya da kısa pencerede bozulursa
+  [web_size_extension.dart](lib/product/utility/extension/web_size_extension.dart)
+  ile sınırlanır (mobil uygulamada oran değişmez). Denetim:
+  [docs/web_dynamic_sizes.md](docs/web_dynamic_sizes.md).
 
 ### Metin seçimi, sağ tık ve ölçek (WEB-28, #503)
 
