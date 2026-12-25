@@ -2,14 +2,16 @@
 
 Bu dosya web tarafının tek referansı: yayın akışı, App Check, hosting başlıkları,
 domain ve build notları. İş takibi EPIC [#535](https://github.com/VB-CORE/hatayi_yasat/issues/535)
-ve `WEB-*` issue'larında; burada yalnızca kalıcı bilgi tutulur.
+ve `WEB-*` issue'larında; burada yalnızca kalıcı bilgi tutulur. Ayrıntı notları:
+[web_error_tracking.md](web_error_tracking.md), [web_fixed_sizes.md](web_fixed_sizes.md).
 
-Son güncelleme: 22.10.2026
+Son güncelleme: 25.12.2026
 
 ## 1. Nerede duruyoruz
 
 | Konu | Durum |
 |---|---|
+| Yayın | **Ertelendi** (25.12.2026). Canlıya çıkılmadı, `savehatay.web.app` boş; web yerelde ve preview kanalında çalıştırılır |
 | Hosting sitesi | Firebase projesi `savehatay`, hedef `app` ([.firebaserc](../.firebaserc)) |
 | Varsayılan adres | `https://savehatay.web.app` |
 | Hedef adres | `https://app.hatayiyasat.com` — custom domain tanımlı, DNS bekliyor |
@@ -159,7 +161,7 @@ Chrome DevTools → Network (Disable cache açık) → "transferred" değerleri.
 
 ## 7. Kalan işler
 
-### Sahibinin yapacağı adımlar — planlanan: 23.10.2026
+### Sahibinin yapacağı adımlar — yayın kararı verildiğinde
 
 - [ ] **App Check kaydı:** Firebase Console → App Check → Apps → Web →
       reCAPTCHA Enterprise → site anahtarını kaydet. Kayıt sonrası

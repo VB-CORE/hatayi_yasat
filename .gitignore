@@ -111,3 +111,6 @@ mobile-emulator-kit/
 # Firebase CLI runtime leftovers
 firepit-log.txt
 firestore-debug.log
+
+# Serena MCP index
+.serena/

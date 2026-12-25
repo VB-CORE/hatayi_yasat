@@ -301,8 +301,8 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   mevcut dosya (view, viewmodel, model, widget ve yardımcılar; form, community, merchant, foto/dosya seçici
   akışları — örn. `merchant_application_view.dart`,
   `group_wall_view_model.dart`) bu kuraldan öncedir, **bekliyor (WEB-40, #513)**.
-  Aynı kapsamda `photo_picker_manager.dart`'taki `Platform.isAndroid` ve
-  `firebase_analytics_service.dart`'taki `kIsWeb` de mevcut istisnalardır.
+  Aynı kapsamda `photo_picker_manager.dart`'taki `Platform.isAndroid` de
+  mevcut istisnadır.
   `google_sign_in_service.dart` ve `apple_sign_in_service.dart` `dart:io`
   import eder ama ihlal değildir: yalnızca `sign_in_strategy_io.dart` üzerinden
   erişilirler, io tarafının bir parçasıdırlar. `firebase_options.dart` üretilmiş
@@ -316,21 +316,45 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   `error_handler_binder.dart`, `hive_home_path.dart` ve `device_id_reader.dart` önceden
   var olan tek üyeli sözleşmelerdir; dördü de `// ignore: one_member_abstracts`
   yorumunu taşır. Tek üyeli bir sözleşme kaçınılmazsa bu örüntü izlenip
-  `// ignore: one_member_abstracts` eklenir.
-- Facade ifadesinin (io'ya özgü olmayıp yalnızca runtime'da web'de patlayan
-  plugin'ler için tek noktadan kontrol) kesin şekli **bekliyor (WEB-42, #512)**.
+  `// ignore: one_member_abstracts` eklenir; `calendar_saver.dart` bu
+  şekildedir (yalnızca getter içeren `crashlytics_provider.dart` lint'i tetiklemez). Okunmayan bir üye (örn. hep `true`
+  dönen `isSupported`) sadece 2 üye kuralını doldurmak için eklenmez.
+- **Plugin facade'ı (WEB-42, #512):** derlenip yalnızca runtime'da web'de patlayan
+  plugin'ler aynı `_io`/`_web` kalıbıyla, plugin başına tek facade üzerinden
+  çağrılır. Plugin'in import'u yalnızca `_io` dosyasındadır; web'de desteklenmeyen
+  aksiyon için sözleşmede `isSupported` bulunur ve UI onu gizler. Facade'ı zaten
+  var olan wrapper (`CustomShare`, `CalendarUtility`, `CustomAppSettings`, servis)
+  kullanır; çağrı yerleri wrapper'ı çağırmaya devam eder.
+
+  | Plugin | Facade | Web davranışı |
+  |---|---|---|
+  | app_badge_plus | [app_badge.dart](lib/product/package/badge/app_badge.dart) | No-op |
+  | firebase_crashlytics | [crashlytics_provider.dart](lib/product/package/firebase/crashlytics/crashlytics_provider.dart) | `null`; hatalar Analytics'e gider (WEB-35) |
+  | app_settings | [app_settings_opener.dart](lib/product/package/settings/app_settings_opener.dart) | No-op |
+  | permission_handler (bildirim) | [notification_permission.dart](lib/product/package/permission/notification_permission.dart), wrapper `NotificationPermissionUtility` | Ayarlar'daki bildirim bölümü gizli (WEB-26) |
+  | add_2_calendar | [calendar_saver.dart](lib/product/package/calendar/calendar_saver.dart) | `.ics` indirir ([calendar_ics.dart](lib/product/package/calendar/calendar_ics.dart)) |
+  | share / path_provider | [app_share.dart](lib/product/package/share/app_share.dart) | Web Share API; dosya bellekte (`XFile.fromData`) |
+  | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
+
+  Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
+  yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
+  Crashlytics facade'ı bilinçli istisnadır: sözleşme `FirebaseCrashlytics?` döner,
+  çünkü tek tüketicisi `firebase_analytics_service.dart` plugin'i zaten doğrudan
+  kullanır (log, custom key, collection). Web'de `null` olması Analytics
+  `app_error` kanalını açar (WEB-35).
 
 ### Web'de no-op / desteklenmeyen akışlar
 
 | Akış | Web davranışı | Ticket |
 |---|---|---|
-| Crashlytics | Geçici no-op, hata raporlanmıyor | WEB-35 (bekliyor) |
+| Crashlytics | Hatalar Analytics `app_error` event'i olarak raporlanır, bkz. [web_error_tracking.md](docs/web_error_tracking.md) | WEB-35 |
 | App Check | Aktif: build'e `RECAPTCHA_ENTERPRISE_SITE_KEY` verilirse reCAPTCHA Enterprise, verilmezse kapalı | ticket yok |
 | FCM topic aboneliği | Desteklenmiyor | WEB-26 (bekliyor) |
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Desteklenmiyor | WEB-24 (bekliyor) |
 | PDF görüntüleme (syncfusion) | Desteklenmiyor | ticket yok |
 | Foto kırpma (image_cropper) | Web ayarları eksik | WEB-40 (bekliyor) |
+| Onboarding | Gösterilmez; splash doğrudan login/ana sayfaya geçer, `/onboard` login'e yönlenir ([onboarding_availability.dart](lib/product/feature/onboarding/onboarding_availability.dart)) | ticket yok |
 
 ### App Check (web)
 
@@ -373,9 +397,10 @@ Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya 
   `AuthInitial`'dan çıkmayı (en fazla 20 sn), sonra redirect tamamlanmasını
   (`completeRedirectSignIn()`, en fazla 20 sn) bekler — en kötü ihtimalle toplam
   ~40 sn ([splash_view_mixin.dart](lib/features/splash/splash_view_mixin.dart)),
-  ardından `from` konumuna `Router.neglect` ile geri döner. Onboarding
-  gerekiyorsa veya force-update tetiklenirse bu akış hiç çalışmaz, `from`
-  düşer. Mobilde `from` hep null kalır, davranış değişmez.
+  ardından `from` konumuna `Router.neglect` ile geri döner. Force-update
+  tetiklenirse bu akış hiç çalışmaz, `from` düşer (web'de onboarding
+  gösterilmediği için ilk ziyarette de çalışır). Mobilde `from` hep null kalır,
+  davranış değişmez.
 - `$extra` ile taşınan zorunlu parametreli rotalar tarayıcı yenilemesinde açılamaz
   (`$extra` URL'de yok). Yeni rotalarda zorunlu id'ler path parametresine konur.
 
