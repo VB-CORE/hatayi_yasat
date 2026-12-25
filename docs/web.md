@@ -56,6 +56,7 @@ Gerekenler:
 | Ad | Tür | Not |
 |---|---|---|
 | `RECAPTCHA_ENTERPRISE_SITE_KEY` | repository **variable** | Site anahtarı herkese açıktır, paketle tarayıcıya iner |
+| `MAPS_WEB_API_KEY` | repository **variable** | Paketle tarayıcıya iner, gizli değildir; GCP'de HTTP referrer kısıtlaması **zorunlu**. Tanımlı değilse haritalar kapalı |
 | `FIREBASE_SERVICE_ACCOUNT_SAVEHATAY` | repository **secret** | Hosting deploy yetkili servis hesabı JSON'u; **repoya girmez** |
 
 Secret bugün tanımlı değilse workflow `live` adımında düşer; o durumda yerel
@@ -106,7 +107,7 @@ tek eksik yukarıdaki kayıttır.
 - Key yoksa, script yüklenemezse ya da 5 sn içinde gelmezse harita yerine
   "kullanılamıyor" bilgisi gösterilir. Konum seçici bu durumda konum döndürmez,
   bu yüzden konum isteyen formlar web'de gönderilemez.
-- **Deploy Web** workflow'u bu değişkeni henüz geçirmiyor.
+- **Deploy Web** workflow'u değeri aynı isimli repository variable'dan okur.
 
 ## 4. Hosting başlıkları ve cache
 
