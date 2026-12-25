@@ -342,7 +342,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
   | file_picker / syncfusion_flutter_pdfviewer | [document_handler.dart](lib/product/package/file_picker/document_handler.dart), wrapper `FilePickerManager` | Seçilen belge yeni sekmede açılır; yükleme yok, form yerine `DocumentUploadGate` bilgisi (WEB-40) |
   | image_cropper | [photo_pick_support.dart](lib/product/package/photo_picker/photo_pick_support.dart), wrapper `PhotoPickerManager` | Cropper.js dialog'u (`web/cropperjs/`) |
-  | firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; izin yalnızca tarayıcıda Notification API varsa istenir (WEB-26) |
+  | firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; web push gelene kadar izin istenmez (#508) |
 
   Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
   yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
@@ -357,7 +357,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 |---|---|---|
 | Crashlytics | Hatalar Analytics `app_error` event'i olarak raporlanır, bkz. [web_error_tracking.md](docs/web_error_tracking.md) | WEB-35 |
 | App Check | Aktif: build'e `RECAPTCHA_ENTERPRISE_SITE_KEY` verilirse reCAPTCHA Enterprise, verilmezse kapalı | ticket yok |
-| FCM topic aboneliği | No-op (`push_messaging.dart` facade'ı) | WEB-26 (bekliyor) |
+| FCM topic aboneliği | No-op (`push_messaging.dart` facade'ı); web push gelene kadar bildirim izni de istenmez (#508) | WEB-26 (bekliyor) |
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Destekleniyor; konum (my-location) kapalı, `liteMode` yok sayılır. Key `MAPS_WEB_API_KEY` ile verilir; key yoksa ya da script 5 sn içinde yüklenmezse `MapsSupport.isAvailable` `false` olur ve harita yerine `MapUnavailableView` gösterilir. **HTTP referrer kısıtlaması yok, domain belli olunca eklenecek (bekliyor)** | WEB-24 |
 | PDF önizleme (syncfusion) | Kullanılmaz; seçilen belge yeni sekmede açılır | WEB-40 (#513) |
