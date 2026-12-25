@@ -336,6 +336,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   | add_2_calendar | [calendar_saver.dart](lib/product/package/calendar/calendar_saver.dart) | `.ics` indirir ([calendar_ics.dart](lib/product/package/calendar/calendar_ics.dart)) |
   | share / path_provider | [app_share.dart](lib/product/package/share/app_share.dart) | Web Share API; dosya bellekte (`XFile.fromData`) |
   | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
+  | firebase_messaging (izin, topic) | [push_messaging.dart](lib/product/package/firebase/messaging/push_messaging.dart), wrapper `MessagingUtility` | Topic aboneliği no-op; izin yalnızca tarayıcıda Notification API varsa istenir (WEB-26) |
 
   Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
   yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
@@ -350,7 +351,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 |---|---|---|
 | Crashlytics | Hatalar Analytics `app_error` event'i olarak raporlanır, bkz. [web_error_tracking.md](docs/web_error_tracking.md) | WEB-35 |
 | App Check | Aktif: build'e `RECAPTCHA_ENTERPRISE_SITE_KEY` verilirse reCAPTCHA Enterprise, verilmezse kapalı | ticket yok |
-| FCM topic aboneliği | Desteklenmiyor | WEB-26 (bekliyor) |
+| FCM topic aboneliği | No-op (`push_messaging.dart` facade'ı) | WEB-26 (bekliyor) |
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Desteklenmiyor | WEB-24 (bekliyor) |
 | PDF görüntüleme (syncfusion) | Desteklenmiyor | ticket yok |

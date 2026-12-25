@@ -5,29 +5,24 @@ import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/dependency/project_dependency_items.dart';
 import 'package:lifeclient/core/service/analytics/model/analytics_event.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/package/firebase/messaging/push_messaging.dart';
+import 'package:lifeclient/product/package/firebase/messaging/push_messaging_io.dart'
+    if (dart.library.js_interop) 'package:lifeclient/product/package/firebase/messaging/push_messaging_web.dart';
 
 @immutable
 final class MessagingUtility {
   const MessagingUtility._();
 
-  static Future<void> init() async {
-    await FirebaseMessaging.instance.requestPermission();
+  static Future<void> init({
+    PushMessaging messaging = const PlatformPushMessaging(),
+  }) async {
+    await messaging.requestPermission();
     await Future.wait([
-      FirebaseMessaging.instance.subscribeToTopic(
-        NotificationTopics.toAll.rawValue,
-      ),
-      FirebaseMessaging.instance.subscribeToTopic(
-        NotificationTopics.forCampaign.rawValue,
-      ),
-      FirebaseMessaging.instance.subscribeToTopic(
-        NotificationTopics.news.rawValue,
-      ),
-      FirebaseMessaging.instance.subscribeToTopic(
-        NotificationTopics.advertise.rawValue,
-      ),
-      FirebaseMessaging.instance.subscribeToTopic(
-        NotificationTopics.toAllLinked.rawValue,
-      ),
+      messaging.subscribeToTopic(NotificationTopics.toAll.rawValue),
+      messaging.subscribeToTopic(NotificationTopics.forCampaign.rawValue),
+      messaging.subscribeToTopic(NotificationTopics.news.rawValue),
+      messaging.subscribeToTopic(NotificationTopics.advertise.rawValue),
+      messaging.subscribeToTopic(NotificationTopics.toAllLinked.rawValue),
     ]);
   }
 
