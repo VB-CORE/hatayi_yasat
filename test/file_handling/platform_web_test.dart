@@ -68,7 +68,15 @@ final class _FakeFilePicker extends FilePickerPlatform {
     bool lockParentWindow = false,
     bool readSequential = false,
     bool cancelUploadOnWindowBlur = true,
-  }) async => FilePickerResult([file]);
+  }) async => FilePickerResult([
+    // Like the browser plugin, the content is only read when asked for.
+    PlatformFile(
+      path: file.path,
+      name: file.name,
+      size: file.size,
+      bytes: withData ? file.bytes : null,
+    ),
+  ]);
 }
 
 Future<StorageResult<String>> _upload(
