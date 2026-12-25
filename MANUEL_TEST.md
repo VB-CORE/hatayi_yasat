@@ -239,6 +239,7 @@ Firebase Console → Messaging → "Send test message" ile token'a gönder.
 
 ```bash
 flutter run -d chrome                  # geliştirme
+flutter run -d chrome --dart-define-from-file=.env   # haritalı (W8 için gerekli)
 bash scripts/deploy_web.sh local       # release önizleme (deploy yok), http://localhost:5050
 ```
 
@@ -250,13 +251,19 @@ bash scripts/deploy_web.sh local       # release önizleme (deploy yok), http://
 | W4 | Pencereyi daralt / genişlet | Geniş ekranda kart + sidebar; sayfa sıfırlanmaz |
 | W5 | Proje talebinde fotoğraf yükle | Foto seçilir, Cropper.js penceresinde kırpılır, talep gönderilince yüklenir |
 | W6 | Giriş yap → burs başvurusu formu → 100 KB altında PDF seç → gönder | Başvuru gider; Storage'da `scholarship/` altında nesne oluşur, `ownerUid` metadata'sı ve `application/pdf` türü var |
-| W7 | Başvurusu olmayan hesap → esnaf başvurusu → 1000 KB altında PDF seç → gönder | Başvuru gider; Storage'da `pending/` altında nesne oluşur, `ownerUid` metadata'sı ve `application/pdf` türü var |
-| W8 | İki formda da sınırın üstünde PDF seç | Dosya boyutu uyarısı (snackbar) çıkar, belge forma eklenmez |
+| W7 | Burs ve esnaf başvurusu formlarında sınırın üstünde PDF seç (esnaf başvurusu gönderilmeden önce) | Dosya boyutu uyarısı (snackbar) çıkar, belge forma eklenmez |
+| W8 | Başvurusu olmayan hesap → esnaf başvurusu → konumu haritadan seç → 1000 KB altında PDF seç → gönder | Başvuru gider; Storage'da `pending/` altında fotoğrafların yanında PDF nesnesi oluşur, `ownerUid` metadata'sı ve `application/pdf` türü var |
+
+W8 için kök dizindeki `.env` dosyasında `MAPS_WEB_API_KEY` olmalı: yeni işletme
+başvurusunda konum zorunludur ve anahtar yokken harita açılmaz. Başvuru gittikten
+sonra hesap beklemeye geçer ve form bir daha açılmaz; bu yüzden W7 önce yapılır.
 
 Web'de **bilerek** çalışmayanlar (hata sayılmaz):
 
 - CLAUDE.md §9 tablosu: Crashlytics raporlama, FCM topic aboneliği, uygulama içi WebView
-  (sayfa yeni sekmede açılır), uygulama içi PDF görüntüleme (belge yeni sekmede açılır).
+  (sayfa yeni sekmede açılır), uygulama içi PDF görüntüleme (belge yeni sekmede açılır),
+  haritada "konumum" butonu; `MAPS_WEB_API_KEY` verilmediyse haritanın kendisi
+  (yerine "Harita şu anda kullanılamıyor" görünür).
 - Koddaki `_web` dosyaları: "Bizi Değerlendirin", uygulama ikonu rozeti, bildirim izni
   bölümü ve telefon ayarlarını açma, tanıtım ekranı.
 

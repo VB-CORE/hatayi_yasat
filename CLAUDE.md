@@ -514,7 +514,10 @@ Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya 
 - `main`'e açılan PR'larda CI ([analyze.yml](.github/workflows/analyze.yml))
   `flutter build web --release` çalıştırır; başka bir base branch'e açılan PR'larda
   bu adım tetiklenmez.
-- Tarayıcı testleri `flutter test --platform chrome` ile koşulur.
+- Tarayıcı testleri `flutter test --platform chrome` ile koşulur. CI yalnızca
+  `test/file_handling` ve `test/product/package/firebase` altındakileri koşar;
+  başka dizine eklenen `@TestOn('browser')` testi için
+  [analyze.yml](.github/workflows/analyze.yml)'deki adım güncellenir.
 
 ---
 
