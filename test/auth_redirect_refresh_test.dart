@@ -13,12 +13,14 @@ import 'package:lifeclient/core/service/analytics/model/analytics_user_property.
 import 'package:lifeclient/core/service/auth/auth_service.dart';
 import 'package:lifeclient/core/service/user/user_service.dart';
 import 'package:lifeclient/features/auth/view/login_view.dart';
+import 'package:lifeclient/product/feature/cache/shared_operation/shared_cache.dart';
 import 'package:lifeclient/product/model/auth/auth_provider.dart';
 import 'package:lifeclient/product/model/auth/redirect_sign_in_result.dart';
 import 'package:lifeclient/product/model/auth/sign_in_result.dart';
 import 'package:lifeclient/product/navigation/app_router.dart';
 import 'package:lifeclient/product/navigation/auth_guard.dart';
 import 'package:lifeclient/product/navigation/router_notifier.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final class _FakeAuthService implements AuthService {
   final StreamController<UserModel?> _controller =
@@ -90,7 +92,11 @@ final class _FakeUserService implements UserService {
 void main() {
   late _FakeAuthService fakeAuth;
 
-  setUpAll(() {
+  setUpAll(() async {
+    // LoginView records that it was seen through SharedCache, which the app
+    // initialises at startup.
+    SharedPreferences.setMockInitialValues({});
+    await SharedCache.instance.init();
     ProjectDependency.setup();
     fakeAuth = _FakeAuthService();
     // ProjectDependencyMixin resolves every service the moment a ViewModel is
@@ -146,7 +152,9 @@ void main() {
   });
 
   testWidgets('generated LoginRoute bounces on auth emission', (tester) async {
-    tester.view.physicalSize = const Size(1440, 3040);
+    // A phone-sized surface: no translations are loaded here, so the sign-in
+    // buttons show raw keys, which do not fit the tablet content width.
+    tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
 
