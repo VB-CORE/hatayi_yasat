@@ -3,22 +3,11 @@
 
 appId: com.hatayiyasat.app
 ---
+# Load all page object elements
+- runFlow: ../../elements/loadElements.yaml
 
-# Launch app and verify initial state
 - launchApp
-- waitForAnimationToEnd
-
-# Handle potential splash screen
-- runFlow: 
-    when:
-      visible: "splash_screen"
-    file: "./handle_splash.yaml"
-
-# Handle potential onboarding
-- runFlow:
-    when:
-      visible: "onboard_button"
-    file: "./handle_onboarding.yaml"
+- runFlow: ./enter_app.yaml
 
 # Verify main content is loaded
 - assertVisible:

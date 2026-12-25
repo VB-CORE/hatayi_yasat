@@ -1,19 +1,11 @@
 # Core Flow: Handle Onboarding
-# Manages onboarding flow completion
+# Starts the onboarding and skips the pages; the app then opens the login screen
 
 appId: com.hatayiyasat.app
 ---
+- tapOn: "Başlayalım"
 
-# # Take screenshot of onboarding
-# - takeScreenshot: "onboarding_screen"
-
-# Complete onboarding by tapping continue/start button
-- tapOn:
-    id: ${output.common.onBoardButton}
-
-# Wait for transition to main app
+# "Atla" (skip) is only visible after the welcome page
+- tapOn: "Atla"
 - waitForAnimationToEnd
-
-# Verify onboarding is completed
-- assertNotVisible:
-    id: ${output.common.onBoardButton}
+- assertNotVisible: "Atla"

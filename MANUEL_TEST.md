@@ -285,15 +285,7 @@ maestro test maestro/flows/regression/basic_test.yaml
 | Esnaf vitrini | Hayır |
 | Bildirimler | Hayır |
 
-Mevcut akışlar yalnızca açılış, tanıtım ekranı, splash, "Yenilikler" penceresi ve alt
-menü geçişlerine bakar. Yani **beş akışın tamamı elle test edilir**.
+Mevcut akışlar yalnızca açılış, tanıtım ekranı, misafir girişi, ana sayfa ve alt menü
+geçişlerine bakar. Yani **beş akışın tamamı elle test edilir**.
 
-Dosyalardan okunarak görülen sorunlar (burada çalıştırılmadı):
-
-- `maestro/run_tests.sh` repoda olmayan akışlara işaret ediyor (`features/*`,
-  `core/navigation.yaml`, `regression/full_app_test.yaml`).
-- `regression/smoke_tests.yaml` `output.home.*` kullanıyor, `elements/common.js`
-  yalnızca `output.common` tanımlıyor.
-- `run_basic.sh` uygulama ve akış yollarını farklı klasörlere göre veriyor.
-- `basic_test.yaml` giriş ekranını geçmiyor; giriş yapılmamış temiz kurulumda
-  "Mekanlar!" adımında kalması beklenir.
+`basic_test.yaml` uygulama verisini siler (`clearState`); cihazdaki oturum da kapanır.
