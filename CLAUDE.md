@@ -294,7 +294,7 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   ```
   `dart:io`, `dart:isolate`, `dart:js_interop` ve `package:web` yeni kodda
   yalnızca bu `_io`/`_web` dosyalarında import edilir.
-- **Seçilen dosyalar** `File` değil [picked_file.dart](lib/product/package/picked_file/picked_file.dart)
+- **Seçilen dosyalar** `File` değil [picked_item.dart](lib/product/model/picked_item.dart)
   tipleriyle taşınır: `PickedPhoto` (kırpılmış + sıkıştırılmış byte'lar,
   `Image.memory` ile gösterilir) ve `PickedDocument` (path + ad + boyut). Boyut
   sınırı `fits(FileSizes.x)` ile kontrol edilir (WEB-40, #513).
@@ -304,13 +304,18 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   dosyaları toplu değiştirmek değil.
   `google_sign_in_service.dart` ve `apple_sign_in_service.dart` `dart:io`
   import eder ama ihlal değildir: yalnızca `sign_in_strategy_io.dart` üzerinden
-  erişilirler, io tarafının bir parçasıdırlar. `firebase_options.dart` üretilmiş
+  erişilirler, io tarafının bir parçasıdırlar. `pdf_preview_dialog_io.dart` ve
+  `custom_path_manager_io.dart` sözleşmesi ve `_web` eşi olmayan `_io`
+  dosyalarıdır; yalnızca `document_handler_io.dart` ve `app_share_io.dart`
+  üzerinden erişildikleri için ihlal değildir. `firebase_options.dart` üretilmiş
   dosyadır, kapsam dışıdır.
 - Referans dosyalar: [app_check_initialize.dart](lib/product/init/app_check/app_check_initialize.dart),
   [error_handler_binder.dart](lib/product/init/error_handler/error_handler_binder.dart),
   [hive_home_path.dart](lib/product/feature/cache/hive_v2/home_path/hive_home_path.dart),
   [device_id_reader.dart](lib/product/utility/device/device_id_reader.dart),
-  [sign_in_strategy.dart](lib/core/service/auth/sign_in_strategy/sign_in_strategy.dart).
+  [sign_in_strategy.dart](lib/core/service/auth/sign_in_strategy/sign_in_strategy.dart),
+  [document_handler.dart](lib/product/package/file_picker/document_handler.dart),
+  [photo_pick_support.dart](lib/product/package/photo_picker/photo_pick_support.dart).
 - Yeni sözleşmeler varsayılan olarak en az 2 üyeyle yazılır. `app_check_initialize.dart`,
   `error_handler_binder.dart`, `hive_home_path.dart` ve `device_id_reader.dart` önceden
   var olan tek üyeli sözleşmelerdir; dördü de `// ignore: one_member_abstracts`
@@ -334,6 +339,8 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   | add_2_calendar | [calendar_saver.dart](lib/product/package/calendar/calendar_saver.dart) | `.ics` indirir ([calendar_ics.dart](lib/product/package/calendar/calendar_ics.dart)) |
   | share / path_provider | [app_share.dart](lib/product/package/share/app_share.dart) | Web Share API; dosya bellekte (`XFile.fromData`) |
   | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
+  | file_picker / syncfusion_flutter_pdfviewer | [document_handler.dart](lib/product/package/file_picker/document_handler.dart), wrapper `FilePickerManager` | Seçilen belge yeni sekmede açılır; yükleme yok, form yerine `DocumentUploadGate` bilgisi (WEB-40) |
+  | image_cropper | [photo_pick_support.dart](lib/product/package/photo_picker/photo_pick_support.dart), wrapper `PhotoPickerManager` | Cropper.js dialog'u (`web/cropperjs/`) |
 
   Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
   yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
@@ -351,9 +358,9 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 | FCM topic aboneliği | Desteklenmiyor | WEB-26 (bekliyor) |
 | InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Desteklenmiyor | WEB-24 (bekliyor) |
-| PDF önizleme (syncfusion) | Kullanılmaz; seçilen belge yeni sekmede açılır | ticket yok |
-| Belge (PDF) yükleme | Desteklenmiyor: life_shared `uploadFile` yalnızca `dart:io` `File` alıyor; burs ve esnaf başvurusu web'den gönderilemez | WEB-40 (bekliyor) |
-| Foto kırpma (image_cropper) | Çalışır; Cropper.js 1.6.2 `web/cropperjs/` altından yüklenir (v2 uyumsuz) | WEB-40 |
+| PDF önizleme (syncfusion) | Kullanılmaz; seçilen belge yeni sekmede açılır | WEB-40 (#513) |
+| Belge (PDF) yükleme | Desteklenmiyor; burs ve esnaf başvurusu formu yerine mobil uygulamaya yönlendiren bilgi gösterilir ([document_upload_gate.dart](lib/product/widget/general/document_upload_gate.dart)) | WEB-40 (#513): yalnızca bu bekliyor, life_shared'e byte ile belge yükleme API'si gerekiyor |
+| Foto kırpma (image_cropper) | Çalışır; Cropper.js 1.6.2 `web/cropperjs/` altından yüklenir (v2 uyumsuz) | WEB-40 (#513) |
 | Onboarding | Gösterilmez; splash doğrudan login/ana sayfaya geçer, `/onboard` login'e yönlenir ([onboarding_availability.dart](lib/product/feature/onboarding/onboarding_availability.dart)) | ticket yok |
 
 ### App Check (web)
