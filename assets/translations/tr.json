@@ -444,7 +444,9 @@
   },
   "fileUpload": {
     "upload": "Yükle",
-    "update": "Güncelle"
+    "update": "Güncelle",
+    "mobileOnlyTitle": "Mobil uygulamadan başvurun",
+    "mobileOnlyDescription": "Bu başvuru belge yüklemeyi gerektirir ve şimdilik yalnızca Hatayı Yaşat mobil uygulamasından gönderilebilir."
   },
   "favorite": {
     "title": "Favoriler",
