@@ -1,7 +1,9 @@
 part of '../view/tourism_map_view.dart';
 
 final class _TouristTopBar extends StatelessWidget {
-  const _TouristTopBar();
+  const _TouristTopBar({required this.showSubtitle});
+
+  final bool showSubtitle;
 
   static const double _cardOpacity = 0.96;
 
@@ -35,7 +37,7 @@ final class _TouristTopBar extends StatelessWidget {
                       GeneralContentTitle(
                         value: LocaleKeys.tourismView_title.tr(),
                       ),
-                      const _TopBarSubtitle(),
+                      if (showSubtitle) const _TopBarSubtitle(),
                     ],
                   ),
                 ),

@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
+import 'package:lifeclient/product/package/maps/map_overlay.dart';
 
-final class MapOverlay extends StatelessWidget {
-  const MapOverlay({required this.child, super.key});
-
-  final Widget child;
+final class PlatformMapOverlay implements MapOverlay {
+  const PlatformMapOverlay();
 
   @override
-  Widget build(BuildContext context) => child;
+  Widget wrap({required Widget child}) => child;
 }

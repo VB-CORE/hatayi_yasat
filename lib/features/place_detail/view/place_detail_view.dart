@@ -19,6 +19,9 @@ import 'package:lifeclient/features/place_detail/view_model/place_showcase_view_
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/package/maps/map_overlay_io.dart'
     if (dart.library.js_interop) 'package:lifeclient/product/package/maps/map_overlay_web.dart';
+import 'package:lifeclient/product/package/maps/maps_support.dart';
+import 'package:lifeclient/product/package/maps/maps_support_io.dart'
+    if (dart.library.js_interop) 'package:lifeclient/product/package/maps/maps_support_web.dart';
 import 'package:lifeclient/product/utility/constants/app_icon_sizes.dart';
 import 'package:lifeclient/product/utility/constants/index.dart';
 import 'package:lifeclient/product/utility/extension/store_etension.dart';
@@ -26,6 +29,7 @@ import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/bounceable/bounceable.dart';
 import 'package:lifeclient/product/widget/general/general_not_found_widget.dart';
 import 'package:lifeclient/product/widget/general/index.dart';
+import 'package:lifeclient/product/widget/general/map_unavailable_view.dart';
 import 'package:lifeclient/product/widget/image/custom_image_with_view_dialog.dart';
 import 'package:lifeclient/product/widget/mosaic_page/view/mosaic_collapsing_page.dart';
 import 'package:lifeclient/product/widget/pill/status_pill.dart';

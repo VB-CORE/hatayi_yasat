@@ -9,21 +9,29 @@ final class PlatformMapsSupport implements MapsSupport {
 
   static const String _apiKey = String.fromEnvironment('MAPS_WEB_API_KEY');
 
+  static bool _isAvailable = false;
+
+  @override
+  bool get isAvailable => _isAvailable;
+
   @override
   Future<void> load() async {
     if (_apiKey.isEmpty) return;
 
-    final loaded = Completer<void>();
-    void complete(web.Event _) {
-      if (!loaded.isCompleted) loaded.complete();
+    final loaded = Completer<bool>();
+    void complete({required bool isLoaded}) {
+      if (!loaded.isCompleted) loaded.complete(isLoaded);
     }
+
+    void onLoad(web.Event _) => complete(isLoaded: true);
+    void onError(web.Event _) => complete(isLoaded: false);
 
     final script = web.HTMLScriptElement()
       ..src = 'https://maps.googleapis.com/maps/api/js?key=$_apiKey'
-      ..onload = complete.toJS
-      ..onerror = complete.toJS;
+      ..onload = onLoad.toJS
+      ..onerror = onError.toJS;
     web.document.head?.append(script);
-    await loaded.future;
+    _isAvailable = await waitForMapsScript(loaded.future);
   }
 
   @override

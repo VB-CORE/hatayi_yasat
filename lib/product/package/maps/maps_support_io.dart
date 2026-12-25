@@ -7,5 +7,8 @@ final class PlatformMapsSupport implements MapsSupport {
   Future<void> load() async {}
 
   @override
+  bool get isAvailable => true;
+
+  @override
   bool get supportsMyLocation => true;
 }

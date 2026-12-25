@@ -67,6 +67,9 @@
     "tryAgain": "Tekrar dene"
   },
   "component": {
+    "map": {
+      "unavailable": "Harita şu anda kullanılamıyor."
+    },
     "mapPicker": {
       "title": "Haritadan konum seç",
       "selectedLocationSave": "Seçtiğin konumu kaydet",
