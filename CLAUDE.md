@@ -298,6 +298,10 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   tipleriyle taşınır: `PickedPhoto` (kırpılmış + sıkıştırılmış byte'lar,
   `Image.memory` ile gösterilir) ve `PickedDocument` (path + ad + boyut). Boyut
   sınırı `fits(FileSizes.x)` ile kontrol edilir (WEB-40, #513).
+- **Mevcut istisnalar**: bu kural yeni koddan önce yazılmış dosyaları
+  bağlamaz; §3'teki toplu migrasyon yapılmama politikası burada da geçerlidir —
+  bir dosyaya zaten dokunuyorsan çevirmek serbest, taramaya çıkıp mevcut
+  dosyaları toplu değiştirmek değil.
   `google_sign_in_service.dart` ve `apple_sign_in_service.dart` `dart:io`
   import eder ama ihlal değildir: yalnızca `sign_in_strategy_io.dart` üzerinden
   erişilirler, io tarafının bir parçasıdırlar. `firebase_options.dart` üretilmiş
