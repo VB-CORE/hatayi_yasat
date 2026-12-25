@@ -39,6 +39,8 @@ jobs:
           # Public by design (ships in the bundle), so a repository variable and
           # not a secret. Must match Firebase Console → App Check → Apps → Web.
           RECAPTCHA_ENTERPRISE_SITE_KEY: ${{ vars.RECAPTCHA_ENTERPRISE_SITE_KEY }}
+          # Also ships in the bundle; restrict it by HTTP referrer in GCP.
+          MAPS_WEB_API_KEY: ${{ vars.MAPS_WEB_API_KEY }}
 
       - name: Upload build
         uses: actions/upload-artifact@v4
