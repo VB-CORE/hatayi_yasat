@@ -8,10 +8,8 @@ import 'package:url_launcher/url_launcher.dart';
 final class PlatformDocumentHandler implements DocumentHandler {
   const PlatformDocumentHandler();
 
-  /// `CustomStorageService.uploadFile` only takes a `dart:io` `File`; web
-  /// upload waits for a bytes variant in life_shared (WEB-40, #513).
   @override
-  bool get isUploadSupported => false;
+  bool get isUploadSupported => true;
 
   @override
   Future<PickedDocument?> pick(List<String> allowedExtensions) async {
@@ -19,14 +17,20 @@ final class PlatformDocumentHandler implements DocumentHandler {
       type: FileType.custom,
       allowedExtensions: allowedExtensions,
       // Without it the plugin returns a base64 data url instead of a blob url,
-      // and browsers block opening data urls in a tab.
+      // and browsers block opening data urls in a tab. It also provides the
+      // bytes that get uploaded.
       withData: true,
     );
     if (result == null || result.files.isEmpty) return null;
     final file = result.files.single;
     final path = file.path;
     if (path == null || path.isEmpty) return null;
-    return PickedDocument(path: path, name: file.name, size: file.size);
+    return PickedDocument(
+      path: path,
+      name: file.name,
+      size: file.size,
+      bytes: file.bytes,
+    );
   }
 
   /// The browser has its own PDF viewer, so the document opens in a new tab.
@@ -42,8 +46,17 @@ final class PlatformDocumentHandler implements DocumentHandler {
     required RootStorageName root,
     required String key,
     required FileSizes size,
-  }) async => const FirebaseFailure(
-    StorageError.unknown,
-    message: 'Document upload is not supported on web',
-  );
+  }) async {
+    final bytes = document.bytes;
+    if (bytes == null) return const FirebaseFailure(StorageError.noFile);
+    return storage.uploadFileBytes(
+      root: root,
+      key: key,
+      fileBytes: bytes,
+      // What `uploadFile` defaults to on mobile.
+      // ignore: avoid_redundant_argument_values
+      type: StorageTypes.pdf,
+      size: size,
+    );
+  }
 }

@@ -29,11 +29,15 @@ final class PickedDocument extends PickedItem {
     required this.path,
     required this.name,
     required this.size,
+    this.bytes,
   });
 
   /// File system path on mobile, `blob:` url on web.
   final String path;
   final String name;
+
+  /// The content on web, where there is no file to upload. Null on mobile.
+  final Uint8List? bytes;
 
   @override
   final int size;
