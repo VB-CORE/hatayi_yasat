@@ -1,10 +1,10 @@
-# CLAUDE.md — life_client Konvansiyonları
+# CLAUDE.md — hatayi_yasat Konvansiyonları
 
 > Bu dosya, projede iş yapan herkes (ve Claude) için **tek doğru kaynaktır**.
 > `.claude/skills/*` ve `.claude/agents/*` bu kurallara referans verir; kuralları
 > tekrar etmez. Bir konvansiyon değişecekse önce burada değişir.
 
-Proje: Hatay **life_client** — Flutter + Firebase mobil uygulaması.
+Proje: Hatay **hatayi_yasat** — Flutter + Firebase mobil uygulaması.
 Stack: Flutter, `flutter_riverpod` (v3, `@riverpod` codegen), `get_it`, `go_router` +
 `go_router_builder`, Firebase (Firestore/Functions/Messaging), `hive_ce`,
 `easy_localization`, `very_good_analysis`.
@@ -301,8 +301,8 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   mevcut dosya (view, viewmodel, model, widget ve yardımcılar; form, community, merchant, foto/dosya seçici
   akışları — örn. `merchant_application_view.dart`,
   `group_wall_view_model.dart`) bu kuraldan öncedir, **bekliyor (WEB-40, #513)**.
-  Aynı kapsamda `photo_picker_manager.dart`'taki `Platform.isAndroid` ve
-  `firebase_analytics_service.dart`'taki `kIsWeb` de mevcut istisnalardır.
+  Aynı kapsamda `photo_picker_manager.dart`'taki `Platform.isAndroid` de
+  mevcut istisnadır.
   `google_sign_in_service.dart` ve `apple_sign_in_service.dart` `dart:io`
   import eder ama ihlal değildir: yalnızca `sign_in_strategy_io.dart` üzerinden
   erişilirler, io tarafının bir parçasıdırlar. `firebase_options.dart` üretilmiş
@@ -314,24 +314,57 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   [sign_in_strategy.dart](lib/core/service/auth/sign_in_strategy/sign_in_strategy.dart).
 - Yeni sözleşmeler varsayılan olarak en az 2 üyeyle yazılır. `app_check_initialize.dart`,
   `error_handler_binder.dart`, `hive_home_path.dart` ve `device_id_reader.dart` önceden
-  var olan tek üyeli sözleşmelerdir; bunlardan yalnızca `app_check_initialize.dart`'ta
-  `// ignore: one_member_abstracts` yorumu yoktur, diğer üçü bu yorumu zaten taşır.
-  Tek üyeli bir sözleşme kaçınılmazsa bu örüntü izlenip
-  `// ignore: one_member_abstracts` eklenir.
-- Facade ifadesinin (io'ya özgü olmayıp yalnızca runtime'da web'de patlayan
-  plugin'ler için tek noktadan kontrol) kesin şekli **bekliyor (WEB-42, #512)**.
+  var olan tek üyeli sözleşmelerdir; dördü de `// ignore: one_member_abstracts`
+  yorumunu taşır. Tek üyeli bir sözleşme kaçınılmazsa bu örüntü izlenip
+  `// ignore: one_member_abstracts` eklenir; `calendar_saver.dart` bu
+  şekildedir (yalnızca getter içeren `crashlytics_provider.dart` lint'i tetiklemez). Okunmayan bir üye (örn. hep `true`
+  dönen `isSupported`) sadece 2 üye kuralını doldurmak için eklenmez.
+- **Plugin facade'ı (WEB-42, #512):** derlenip yalnızca runtime'da web'de patlayan
+  plugin'ler aynı `_io`/`_web` kalıbıyla, plugin başına tek facade üzerinden
+  çağrılır. Plugin'in import'u yalnızca `_io` dosyasındadır; web'de desteklenmeyen
+  aksiyon için sözleşmede `isSupported` bulunur ve UI onu gizler. Facade'ı zaten
+  var olan wrapper (`CustomShare`, `CalendarUtility`, `CustomAppSettings`, servis)
+  kullanır; çağrı yerleri wrapper'ı çağırmaya devam eder.
+
+  | Plugin | Facade | Web davranışı |
+  |---|---|---|
+  | app_badge_plus | [app_badge.dart](lib/product/package/badge/app_badge.dart) | No-op |
+  | firebase_crashlytics | [crashlytics_provider.dart](lib/product/package/firebase/crashlytics/crashlytics_provider.dart) | `null`; hatalar Analytics'e gider (WEB-35) |
+  | app_settings | [app_settings_opener.dart](lib/product/package/settings/app_settings_opener.dart) | No-op |
+  | permission_handler (bildirim) | [notification_permission.dart](lib/product/package/permission/notification_permission.dart), wrapper `NotificationPermissionUtility` | Ayarlar'daki bildirim bölümü gizli (WEB-26) |
+  | add_2_calendar | [calendar_saver.dart](lib/product/package/calendar/calendar_saver.dart) | `.ics` indirir ([calendar_ics.dart](lib/product/package/calendar/calendar_ics.dart)) |
+  | share / path_provider | [app_share.dart](lib/product/package/share/app_share.dart) | Web Share API; dosya bellekte (`XFile.fromData`) |
+  | in_app_review | [store_review.dart](lib/product/package/app_review/store_review.dart) | Profil'deki "Bizi değerlendir" gizli |
+
+  Metin paylaşımı `kartal`'ın `.ext.share()`'i yerine `CustomShare.shareText` ile
+  yapılır (kartal'ın web `share()`'i `UnimplementedError` atar).
+  Crashlytics facade'ı bilinçli istisnadır: sözleşme `FirebaseCrashlytics?` döner,
+  çünkü tek tüketicisi `firebase_analytics_service.dart` plugin'i zaten doğrudan
+  kullanır (log, custom key, collection). Web'de `null` olması Analytics
+  `app_error` kanalını açar (WEB-35).
 
 ### Web'de no-op / desteklenmeyen akışlar
 
 | Akış | Web davranışı | Ticket |
 |---|---|---|
-| Crashlytics | Geçici no-op, hata raporlanmıyor | WEB-35 (bekliyor) |
-| App Check | No-op, reCAPTCHA v3 anahtarı bekleniyor | ticket yok |
+| Crashlytics | Hatalar Analytics `app_error` event'i olarak raporlanır, bkz. [web_error_tracking.md](docs/web_error_tracking.md) | WEB-35 |
+| App Check | Aktif: build'e `RECAPTCHA_ENTERPRISE_SITE_KEY` verilirse reCAPTCHA Enterprise, verilmezse kapalı | ticket yok |
 | FCM topic aboneliği | Desteklenmiyor | WEB-26 (bekliyor) |
-| InAppWebView | Kısıtlı, iframe tabanlı (`web/index.html`'e eklenen `web_support.js`) | WEB-27 (#499, bekliyor) |
+| InAppWebView | Kullanılmaz; [web_page_opener_web.dart](lib/product/package/web_page/web_page_opener_web.dart) sayfayı yeni sekmede açar. `hatayiyasat.com` `X-Frame-Options: DENY` + CSP `frame-ancestors` gönderdiği için iframe'de gösterilemez | WEB-27 (#499) |
 | Google Maps | Destekleniyor; konum (my-location) kapalı, `liteMode` yok sayılır. Key `MAPS_WEB_API_KEY` ile verilir. **HTTP referrer kısıtlaması yok, domain belli olunca eklenecek (bekliyor)** | WEB-24 |
 | PDF görüntüleme (syncfusion) | Desteklenmiyor | ticket yok |
 | Foto kırpma (image_cropper) | Web ayarları eksik | WEB-40 (bekliyor) |
+| Onboarding | Gösterilmez; splash doğrudan login/ana sayfaya geçer, `/onboard` login'e yönlenir ([onboarding_availability.dart](lib/product/feature/onboarding/onboarding_availability.dart)) | ticket yok |
+
+### App Check (web)
+
+`RECAPTCHA_ENTERPRISE_SITE_KEY` build argümanı [scripts/web_build.sh](scripts/web_build.sh)
+üzerinden geçer (`--dart-define`); CI'da aynı isimli repository variable'dan okunur.
+Anahtar tarayıcıya inen pakette göründüğü için gizli değildir. Anahtar yoksa App
+Check web'de hiç açılmaz — konsolda enforcement'ı bu durumdayken açmak web'i kırar.
+Debug build'de web debug provider kullanılır; token konsolda yazdırılır ya da
+`APP_CHECK_DEBUG_TOKEN` ile sabitlenir. Yayın akışı, domain ve enforcement sırası:
+[docs/web.md](docs/web.md).
 
 ### Routing
 
@@ -339,31 +372,99 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
 - Guard'lı rotalara §5'teki kural gereği daima `go`; web'de önemi daha büyük çünkü
   tarayıcının adres çubuğu, geri/ileri tuşu ve yenilemesi yalnızca declarative
   location'ı görür.
-- `push` ile açılan sayfalar URL'e yansımaz — bilinçli, henüz çözülmedi.
+- `push` ile açılan sayfalar URL'e yansımaz (`GoRouter.optionURLReflectsImperativeAPIs`
+  bilerek kapalı; go_router açılmasını önermiyor). Bu yüzden çağıran sayfanın
+  konumu hedefin parent'ıysa `go` kullanılır; mobildeki geri yığını değişmez.
+- `go` ile açılan rota tarayıcı geçmişine girer; ileri/yenilemede `$extra` gelmez.
+  Bu yüzden `go` ile açılan rotanın `$extra`'sı opsiyonel olmalı ve sayfa veriyi
+  path'teki id ile çekebilmeli (örn. `PlaceDetailRoute`).
+- Tarayıcı geçmişine yazılan `extra`'yı [route_extra_codec.dart](lib/product/navigation/route_extra_codec.dart)
+  serileştirir: codec olmadan go_router model `extra`'yı JSON yazıp `Map` olarak
+  geri okur ve typed rotanın cast'i patlar. Codec yalnızca String/num/bool'u
+  korur, modelleri düşürür.
+- Bilinçli `push` istisnaları:
+  - Mobil geri yığını `go` ile korunamayanlar: birden fazla listeden açılan
+    detaylar (Favoriler / Kayıtlı haberler / filtre sonucu / arama →
+    `PlaceDetailRoute`, `NewsDetailRoute`) ve bildirim tıklaması
+    ([messaging_navigate.dart](lib/product/package/firebase/messaging_navigate.dart)).
+  - Zorunlu `$extra`'lı, id ile veri çekemeyen rotalar: `NewsDetailRoute`,
+    `EventDetailsRoute`, `FilterResultRoute`, `GroupDetailRoute`,
+    `DiscussionDetailRoute`.
+  - `Navigator.push` ile açılan geçici overlay'ler (foto görüntüleyici, KVKK metni).
 - Yenilemede (cold load) `product` init'i bitmemişse üst düzey `redirect`
   ([router_notifier.dart](lib/product/navigation/router_notifier.dart)) her rotayı
   `SplashRoute(from: <orijinal URL>)`'a yönlendirir; splash `_resume` önce auth
   `AuthInitial`'dan çıkmayı (en fazla 20 sn), sonra redirect tamamlanmasını
   (`completeRedirectSignIn()`, en fazla 20 sn) bekler — en kötü ihtimalle toplam
   ~40 sn ([splash_view_mixin.dart](lib/features/splash/splash_view_mixin.dart)),
-  ardından `from` konumuna `Router.neglect` ile geri döner. Onboarding
-  gerekiyorsa veya force-update tetiklenirse bu akış hiç çalışmaz, `from`
-  düşer. Mobilde `from` hep null kalır, davranış değişmez.
+  ardından `from` konumuna `Router.neglect` ile geri döner. Force-update
+  tetiklenirse bu akış hiç çalışmaz, `from` düşer (web'de onboarding
+  gösterilmediği için ilk ziyarette de çalışır). Mobilde `from` hep null kalır,
+  davranış değişmez.
 - `$extra` ile taşınan zorunlu parametreli rotalar tarayıcı yenilemesinde açılamaz
   (`$extra` URL'de yok). Yeni rotalarda zorunlu id'ler path parametresine konur.
 
 ### Layout
 
-- Web'de uygulama şu an pencerenin tam genişliğinde çizilir. Masaüstü için sabit
-  genişlikli kabuk **bekliyor (WEB-10, #497)**; sheet/dialog/overlay'lerin kabuk
-  içinde kalması buna bağlıdır, **bekliyor (WEB-13, #491)**.
+- Genişlik `AppBreakpoints.webShell` (768 px) üstündeyse uygulama
+  [web_shell.dart](lib/product/widget/builder/web_shell.dart) içinde ortalanmış
+  bir kartta çizilir; `AppBreakpoints.webSidebar` (1120 px) üstünde ana
+  sekmelerde kartın solunda sidebar açılır (WEB-10, #497).
+- Navigator kartın içinde olduğu için sheet, dialog ve overlay'ler kendiliğinden
+  kart içinde açılır; çağrı yerinde web'e özel ayar yapılmaz. Sheet'ler Material 3
+  varsayılanıyla en fazla 640 px genişliktedir.
+- Sidebar Navigator'ın dışındadır. Dialog veya sheet açıkken
+  ([modal_route_tracker.dart](lib/product/navigation/modal_route_tracker.dart)
+  `PopupRoute`'ları izler) sidebar karartılır ve `ExcludeFocus` ile odak dışı
+  kalır; sidebar'a veya kartın dışındaki arka plana tıklamak, kartın içindeki
+  bariyer gibi en üstteki dialog/sheet'i kapatır (`barrierDismissible: false`
+  olanlar açık kalır). Odak dışı kalması şart: pencereye dönüldüğünde Flutter odağı
+  traversal'daki ilk widget'a verir; sidebar odaklanabilir kalırsa Esc açık
+  sheet'e ulaşmaz (WEB-13, #491).
 - §6'daki `context.sized.dynamicHeight/Width(...)` önerisi için yeni bir yasak
   henüz kesinleşmedi — **bekliyor (WEB-12)**.
 
+### Metin seçimi, sağ tık ve ölçek (WEB-28, #503)
+
+- Okunan uzun içerik (mekan açıklaması, haber başlığı + gövdesi) `SelectionArea`
+  ile sarılır. Bölge içinde `SelectableText` kullanılmaz (iç içe seçim bölgesi
+  sürükle-seçimi böler); buton/tile gibi tıklanan alanlar bölgenin dışında kalır.
+- Sağ tık için kod yazılmaz: `BrowserContextMenu` varsayılan açık, seçili metinde
+  tarayıcının kendi menüsü (Kopyala) çıkar. Mobilde uzun basma menüsü aynı kalır.
+- Mac tarayıcısında platform `macOS` sayılır ve varsayılan Cupertino geçişi sol
+  kenardan (20 px) sürükleyince sayfayı kapatır; metin 16 px'ten başladığı için
+  seçim geri harekete dönüşür. [app_theme.dart](lib/core/theme/app_theme.dart)
+  `pageTransitionsTheme`'de `macOS` → `ZoomPageTransitionsBuilder` (Windows/Linux
+  ile aynı). macOS uygulaması hedef olmadığından yalnızca web etkilenir; iOS ve
+  Android geçişleri değişmez.
+- Genişlik `AppBreakpoints.webShell` eşiğini geçtiğinde
+  [web_shell.dart](lib/product/widget/builder/web_shell.dart) ağacın yapısını
+  değiştirmez, yalnızca parametreleri değişir. Yapı değişirse Router yeniden
+  bağlanır, route bilgisini tekrar parse eder ve zorunlu `$extra`'lı sayfalar
+  (`NewsDetailRoute` vb.) `null` ile çöker.
+- `TextScaler.noScaling` ([app_builder.dart](lib/product/app_builder.dart)) web'de
+  de korunur:
+  - Tarayıcı zoom'u `textScaler`'dan değil `devicePixelRatio` + pencere
+    boyutundan geçer; `noScaling` zoom'u engellemez, metni %200'e büyütme ihtiyacı
+    (WCAG 1.4.4) zoom ile karşılanır. Zoom ile genişlik `AppBreakpoints.webShell`
+    altına düşünce kabuk tam genişliğe geçer.
+  - Yok sayılan tek şey tarayıcının "yazı boyutu" ayarıdır. Tipografi sabit
+    ölçekle (`AppText`) tasarlandı ve `noScaling` overflow'u önlemek için
+    eklendi; web'e özel ölçek açmak web'i mobilden ayırır ve tüm ekranlarda
+    overflow testi gerektirir.
+
+### Mesaj kutularında Enter
+
+- Web'de topluluk mesaj kutuları (tartışma cevabı, grup duvarı) Enter ile
+  gönderir, Shift+Enter alt satıra geçer; mobilde Enter alt satırdır.
+- Fark [submit_on_enter.dart](lib/product/package/text_input/submit_on_enter.dart)
+  sözleşmesi ve `_io`/`_web` çiftindedir. Yeni çok satırlı gönderim alanı aynı
+  sarmalayıcıyı kullanır; boş içerik kontrolü gönderim fonksiyonundadır.
+
 ### Auth (web)
 
-- Giriş `signInWithPopup` ile yapılır (Google'da `prompt=select_account`, Apple'da
-  `email`+`name` scope'ları); buton tıklaması ile `signInWithPopup` çağrısı arasında
+- Web'de yalnızca Google ile giriş vardır. Giriş `signInWithPopup` ile yapılır
+  (`prompt=select_account`); buton tıklaması ile `signInWithPopup` çağrısı arasında
   `await` yoktur (Safari popup engelleyicisi).
 - Yalnızca `popup-blocked` hata kodunda `signInWithRedirect`'e düşülür; 5 sn
   beklenip buton serbest bırakılır.
@@ -374,11 +475,12 @@ değişmez; fark yalnızca aşağıdaki katmanlarda ele alınır.
   içinde eşlenir (`unauthorized-domain` → `providerDisabled`, depolama/ortam
   hataları → `unsupported`); paylaşılan `SignInErrorMapper`'a dokunulmaz.
 - `AuthService.supports(provider)` Apple butonunun görünürlüğünü servis üzerinden
-  belirler; iOS'ta kural aynı kalır, web'de Apple butonu görünür.
+  belirler. Apple yalnızca iOS uygulamasında vardır: io stratejisi iOS dışında,
+  web stratejisi her zaman `false` döner. Web'de iOS kontrolü yapılmaz, çünkü
+  iPhone Safari'de `defaultTargetPlatform` iOS döner ve buton görünürdü.
 - iOS/Android davranışı birebir aynı kalır: giriş sırası, hata eşlemeleri,
   analytics, çıkış.
-- **Bekliyor (WEB-30, #502)**: Apple butonu web'de görünür ama Apple Web (Services ID,
-  return URL) henüz doğrulanmadı. `authDomain` (`savehatay.firebaseapp.com`,
+- **Bekliyor (WEB-30, #502)**: `authDomain` (`savehatay.firebaseapp.com`,
   [firebase_options.dart](lib/firebase_options.dart)) uygulamanın çalıştığı
   origin'den farklı olduğu için üçüncü taraf depolamayı bölen tarayıcılarda
   (Safari ITP, Firefox TCP) `signInWithRedirect` sonrası `getRedirectResult()`
