@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 import 'package:lifeclient/product/widget/general/qr_image/qr_image_constants.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -14,7 +15,7 @@ final class GeneralQrImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.general.colorScheme;
-    final qrSize = context.sized.dynamicWidth(QrImageConstants.sizeFactor);
+    final qrSize = context.webCappedWidth(QrImageConstants.sizeFactor);
     final embeddedSize = qrSize * QrImageConstants.embeddedSizeRatio;
 
     return Container(

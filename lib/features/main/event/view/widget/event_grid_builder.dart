@@ -19,7 +19,7 @@ final class _EventGridBuilder extends ConsumerWidget {
         crossAxisCount: 2,
         crossAxisSpacing: WidgetSizes.spacingSs,
         mainAxisSpacing: WidgetSizes.spacingS,
-        mainAxisExtent: context.sized.dynamicHeight(0.24),
+        mainAxisExtent: EventCard.gridExtent(context),
       ),
       emptyBuilder: (_) => GeneralNotFoundWidget(
         title: LocaleKeys.notFound_campaign.tr(),

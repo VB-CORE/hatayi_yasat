@@ -14,6 +14,7 @@ import 'package:lifeclient/product/utility/constants/app_icon_sizes.dart';
 import 'package:lifeclient/product/utility/constants/app_icons.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
 import 'package:lifeclient/product/utility/decorations/empty_box.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 import 'package:lifeclient/product/widget/general/index.dart';
 
 @immutable
@@ -26,7 +27,7 @@ final class GroupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: context.sized.dynamicHeight(0.155),
+      height: context.webFlooredHeight(0.155),
       child: Card(
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,

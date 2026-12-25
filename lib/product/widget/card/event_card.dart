@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/package/image/custom_network_image.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
 import 'package:lifeclient/product/utility/decorations/empty_box.dart';
+import 'package:lifeclient/product/utility/extension/web_size_extension.dart';
 import 'package:lifeclient/product/widget/general/index.dart';
 
 @immutable
@@ -16,6 +16,10 @@ final class EventCard extends StatelessWidget {
 
   final VoidCallback onTap;
   final CampaignModel campaignModel;
+
+  /// Grid cell height that leaves room for the image and a two line title.
+  static double gridExtent(BuildContext context) =>
+      context.webFlooredHeight(0.24);
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +52,7 @@ final class _EventImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: context.sized.dynamicHeight(0.16),
+      height: context.webFlooredHeight(0.16),
       child: ClipRRect(
         borderRadius: CustomRadius.large,
         child: CustomNetworkImage(
