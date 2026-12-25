@@ -56,7 +56,7 @@ Gerekenler:
 | Ad | Tür | Not |
 |---|---|---|
 | `RECAPTCHA_ENTERPRISE_SITE_KEY` | repository **variable** | Site anahtarı herkese açıktır, paketle tarayıcıya iner |
-| `MAPS_WEB_API_KEY` | repository **variable** | Paketle tarayıcıya iner, gizli değildir; GCP'de HTTP referrer kısıtlaması **zorunlu**. Tanımlı değilse haritalar kapalı |
+| `MAPS_WEB_API_KEY` | repository **variable** | Paketle tarayıcıya iner, gizli değildir; Variable tanımlanmadan ya da herkese açık bir origin'de kullanılmadan önce GCP'de HTTP referrer kısıtlaması **zorunlu** (sahibinin adımı, #507). Tanımlı değilse haritalar kapalı |
 | `FIREBASE_SERVICE_ACCOUNT_SAVEHATAY` | repository **secret** | Hosting deploy yetkili servis hesabı JSON'u; **repoya girmez** |
 
 Secret bugün tanımlı değilse workflow `live` adımında düşer; o durumda yerel
