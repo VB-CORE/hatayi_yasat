@@ -4,11 +4,13 @@ final class PlaceAddressCard extends StatelessWidget {
   const PlaceAddressCard({
     required this.latLong,
     required this.onTap,
+    this.mapsSupport = const PlatformMapsSupport(),
     super.key,
   });
 
   final GeoPoint latLong;
   final Future<void> Function() onTap;
+  final MapsSupport mapsSupport;
 
   @override
   Widget build(BuildContext context) {
@@ -35,22 +37,26 @@ final class PlaceAddressCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              IgnorePointer(
-                child: RepaintBoundary(
-                  child: GoogleMap(
-                    initialCameraPosition: cameraPosition,
-                    markers: markers,
-                    zoomControlsEnabled: false,
-                    zoomGesturesEnabled: false,
-                    scrollGesturesEnabled: false,
-                    tiltGesturesEnabled: false,
-                    rotateGesturesEnabled: false,
-                    mapToolbarEnabled: false,
-                    myLocationButtonEnabled: false,
-                    liteModeEnabled: true,
+              if (mapsSupport.isAvailable) ...[
+                IgnorePointer(
+                  child: RepaintBoundary(
+                    child: GoogleMap(
+                      initialCameraPosition: cameraPosition,
+                      markers: markers,
+                      zoomControlsEnabled: false,
+                      zoomGesturesEnabled: false,
+                      scrollGesturesEnabled: false,
+                      tiltGesturesEnabled: false,
+                      rotateGesturesEnabled: false,
+                      mapToolbarEnabled: false,
+                      myLocationButtonEnabled: false,
+                      liteModeEnabled: true,
+                    ),
                   ),
                 ),
-              ),
+                const PlatformMapOverlay().wrap(child: const SizedBox.expand()),
+              ] else
+                const MapUnavailableView(),
               Positioned(
                 right: AppSpacing.sm,
                 top: AppSpacing.sm,
