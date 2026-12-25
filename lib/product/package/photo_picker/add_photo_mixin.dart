@@ -1,13 +1,12 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:lifeclient/product/package/photo_picker/dotted_add_photo_button.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/widget/sheet/media_photo_sheet.dart';
 
 mixin AddPhotoMixin on State<DottedAddPhotoButton> {
-  File? photoFile;
-  Future<File?> _pickImage() async {
+  PickedPhoto? photoFile;
+  Future<PickedPhoto?> _pickImage() async {
     final response = await MediaOrPhoto.openSheet(context);
     if (response == null) return null;
     if (!mounted) return null;

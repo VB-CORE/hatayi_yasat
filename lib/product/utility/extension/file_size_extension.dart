@@ -1,10 +1,8 @@
-import 'dart:io';
-
 import 'package:life_shared/life_shared.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
-extension FileSizeX on File {
-  Future<bool> get exceedsUploadLimit async =>
-      await length() > uploadLimit.toByte;
+extension FileSizeX on PickedFile {
+  bool get exceedsUploadLimit => !fits(uploadLimit);
 
   static const FileSizes uploadLimit = FileSizes.large;
 

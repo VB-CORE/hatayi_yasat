@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/features/sub_feature/forms/place_request/model/open_and_close_time_validation_model.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
 final class PlaceRequestModel extends Equatable {
   const PlaceRequestModel({
@@ -27,7 +26,7 @@ final class PlaceRequestModel extends Equatable {
   final String placePhoneNumber;
   final CategoryModel placeCategory;
   final TownModel placeDistrict;
-  final File imageFile;
+  final PickedPhoto imageFile;
   final OpenAndCloseTimeValidationModel timeValidationModel;
   final LatLng selectedLocation;
   final String selectedCityId;

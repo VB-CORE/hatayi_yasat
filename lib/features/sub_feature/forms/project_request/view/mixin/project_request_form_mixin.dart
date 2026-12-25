@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +6,7 @@ import 'package:lifeclient/features/sub_feature/forms/project_request/view/proje
 import 'package:lifeclient/features/sub_feature/forms/request_form.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/model/request_project_model.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/mixin/app_provider_mixin.dart';
 import 'package:lifeclient/product/widget/dialog/general_form_success_dialog.dart';
 
@@ -24,7 +23,7 @@ mixin ProjectRequestFormMixin
   final TextEditingController projectPhoneController = TextEditingController();
   final TextEditingController expireDateController = TextEditingController();
   DateTime? expireDate;
-  File? _imageFile;
+  PickedPhoto? _imageFile;
   bool _isKvkkChecked = false;
 
   Future<void> sendRequest() async {
@@ -76,7 +75,7 @@ mixin ProjectRequestFormMixin
     return true;
   }
 
-  void onImageSelected(File value) {
+  void onImageSelected(PickedPhoto value) {
     _imageFile = value;
   }
 

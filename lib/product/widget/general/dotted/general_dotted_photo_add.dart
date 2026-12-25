@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/constants/index.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
 import 'package:lifeclient/product/utility/decorations/empty_box.dart';
@@ -39,7 +38,7 @@ class _GeneralDottedPhotoAddState extends State<GeneralDottedPhotoAdd> {
           color: context.general.colorScheme.onPrimaryFixedVariant,
         ),
         const EmptyBox.smallHeight(),
-        ValueListenableBuilder<File?>(
+        ValueListenableBuilder<PickedPhoto?>(
           valueListenable:
               context.generalDottedPhotoAddContext.photoFileNotifier,
           builder: (context, file, _) => InkWell(
@@ -73,7 +72,7 @@ class _GeneralDottedPhotoAddState extends State<GeneralDottedPhotoAdd> {
 
 final class _BodyImage extends StatelessWidget {
   const _BodyImage({required this.file});
-  final File? file;
+  final PickedPhoto? file;
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
@@ -90,8 +89,8 @@ final class _BodyImage extends StatelessWidget {
                 Spacer(flex: AppConstants.kTwo),
               ],
             )
-          : Image.file(
-              file!,
+          : Image.memory(
+              file!.bytes,
               fit: BoxFit.contain,
             ),
     );

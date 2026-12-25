@@ -1,6 +1,7 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
 final class RequestProjectModel extends Equatable {
   const RequestProjectModel({
@@ -20,7 +21,7 @@ final class RequestProjectModel extends Equatable {
   final String phone;
   final DateTime expireDate;
   // TODO(tech-debt): replace file to String for image url instead of file
-  final File imageFile;
+  final PickedPhoto imageFile;
 
   @override
   List<Object> get props => [
@@ -41,6 +42,6 @@ final class RequestProjectModel extends Equatable {
     publisher: 'ABC Eğitim Kurumu',
     phone: '+90 123 456 78 90',
     expireDate: DateTime.now().add(const Duration(days: 45)),
-    imageFile: File(''),
+    imageFile: PickedPhoto(Uint8List(0)),
   );
 }

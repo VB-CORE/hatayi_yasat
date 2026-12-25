@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
 @immutable
 final class RequestScholarshipModel extends Equatable {
@@ -15,7 +14,7 @@ final class RequestScholarshipModel extends Equatable {
   final String email;
   final String phoneNumber;
   final String story;
-  final File? studentDocument;
+  final PickedDocument? studentDocument;
 
   @override
   List<Object?> get props => [
@@ -29,7 +28,7 @@ final class RequestScholarshipModel extends Equatable {
     String? email,
     String? phoneNumber,
     String? story,
-    File? studentDocument,
+    PickedDocument? studentDocument,
   }) {
     return RequestScholarshipModel(
       email: email ?? this.email,

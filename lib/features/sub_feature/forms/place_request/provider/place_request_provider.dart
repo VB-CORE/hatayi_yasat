@@ -29,9 +29,8 @@ final class PlaceRequestProvider extends _$PlaceRequestProvider
     );
 
     final uuid = const Uuid().v4();
-    final bytes = await placeRequestModel.imageFile.readAsBytes();
     final uploadResponse = await storageService.uploadImage(
-      fileBytes: bytes,
+      fileBytes: placeRequestModel.imageFile.bytes,
       root: RootStorageName.pending,
       key: uuid,
     );

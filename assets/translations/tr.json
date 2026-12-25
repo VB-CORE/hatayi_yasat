@@ -78,7 +78,9 @@
     "picker": {
       "camera": "Kamera",
       "gallery": "Galeri",
-      "cropperTitle": "Düzenle"
+      "cropperTitle": "Düzenle",
+      "rotateLeft": "Sola döndür",
+      "rotateRight": "Sağa döndür"
     },
     "filter": {
       "districts": "İlçeler",

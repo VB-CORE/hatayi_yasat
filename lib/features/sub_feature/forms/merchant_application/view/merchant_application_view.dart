@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +22,7 @@ import 'package:lifeclient/product/model/enum/text_field/text_field_formatters.d
 import 'package:lifeclient/product/navigation/app_router.dart';
 import 'package:lifeclient/product/package/file_picker/upload_file_section_v2.dart';
 import 'package:lifeclient/product/package/image/custom_network_image.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/constants/index.dart';
 import 'package:lifeclient/product/utility/controller/time_picker_controller.dart';
 import 'package:lifeclient/product/utility/decorations/box_decorations.dart';

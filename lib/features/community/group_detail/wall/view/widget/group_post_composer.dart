@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
@@ -7,6 +5,7 @@ import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/theme/app_context_colors.dart';
 import 'package:lifeclient/features/community/widget/community_send_button.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/package/text_input/submit_on_enter_io.dart'
     if (dart.library.js_interop) 'package:lifeclient/product/package/text_input/submit_on_enter_web.dart';
 import 'package:lifeclient/product/utility/constants/app_icon_sizes.dart';
@@ -26,7 +25,7 @@ final class GroupPostComposer extends StatelessWidget {
   });
 
   final TextEditingController controller;
-  final File? imageFile;
+  final PickedPhoto? imageFile;
   final VoidCallback onPickImage;
   final VoidCallback onRemoveImage;
   final VoidCallback onSubmit;
@@ -150,7 +149,7 @@ final class _PickImageButton extends StatelessWidget {
 final class _ImagePreview extends StatelessWidget {
   const _ImagePreview({required this.imageFile, required this.onRemove});
 
-  final File imageFile;
+  final PickedPhoto imageFile;
   final VoidCallback onRemove;
 
   @override
@@ -159,8 +158,8 @@ final class _ImagePreview extends StatelessWidget {
       borderRadius: CustomRadius.medium,
       child: Stack(
         children: [
-          Image.file(
-            imageFile,
+          Image.memory(
+            imageFile.bytes,
             height: context.sized.dynamicHeight(0.14),
             width: double.infinity,
             fit: BoxFit.cover,

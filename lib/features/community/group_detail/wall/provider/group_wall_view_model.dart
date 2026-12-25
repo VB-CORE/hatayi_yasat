@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/dependency/index.dart';
@@ -14,6 +12,7 @@ import 'package:lifeclient/features/community/provider/soft_deletable_mixin.dart
 import 'package:lifeclient/features/community/query/community_paths.dart';
 import 'package:lifeclient/features/community/query/community_queries.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'group_wall_view_model.g.dart';
@@ -59,7 +58,7 @@ final class GroupWallViewModel extends _$GroupWallViewModel
   void resetStatus() =>
       state = state.copyWith(status: const ContentActionIdle());
 
-  Future<bool> addPost(String content, {File? imageFile}) async {
+  Future<bool> addPost(String content, {PickedPhoto? imageFile}) async {
     final member = ref
         .read(groupMembersViewModelProvider(groupId))
         .currentMember;

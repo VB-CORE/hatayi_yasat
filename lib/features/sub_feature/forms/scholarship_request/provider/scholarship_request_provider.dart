@@ -6,6 +6,7 @@ import 'package:lifeclient/features/sub_feature/forms/scholarship_request/provid
 import 'package:lifeclient/product/feature/cache/shared_operation/shared_cache.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/model/request_scholarship_model.dart';
+import 'package:lifeclient/product/package/file_picker/file_picker_manager.dart';
 import 'package:lifeclient/product/utility/constants/app_constants.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -38,10 +39,11 @@ final class ScholarshipRequestProvider extends _$ScholarshipRequestProvider
       );
     }
 
-    return storageService.uploadFile(
+    return FilePickerManager.platform.upload(
+      file,
+      storage: storageService,
       root: RootStorageName.scholarship,
       key: const Uuid().v4(),
-      file: file,
       size: FileSizes.small,
     );
   }

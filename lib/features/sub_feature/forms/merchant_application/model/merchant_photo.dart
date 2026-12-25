@@ -1,5 +1,5 @@
-import 'dart:io';
 import 'package:equatable/equatable.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
 sealed class MerchantPhoto extends Equatable {
   const MerchantPhoto();
@@ -8,10 +8,10 @@ sealed class MerchantPhoto extends Equatable {
 final class MerchantPhotoFile extends MerchantPhoto {
   const MerchantPhotoFile(this.file);
 
-  final File file;
+  final PickedPhoto file;
 
   @override
-  List<Object?> get props => [file.path];
+  List<Object?> get props => [file];
 }
 
 final class MerchantPhotoUrl extends MerchantPhoto {

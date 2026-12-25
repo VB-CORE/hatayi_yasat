@@ -27,7 +27,7 @@ final class _MerchantOwnerStepState extends ConsumerState<_MerchantOwnerStep>
   MerchantApplicationViewModel get _viewModel =>
       ref.read(merchantApplicationViewModelProvider.notifier);
 
-  bool _validateDocumentSize(File file) {
+  bool _validateDocumentSize(PickedDocument file) {
     if (_viewModel.isFileSizeValid(file)) return true;
     appProvider.showSnackbarMessage(
       LocaleKeys.requestScholarship_error_fileSizeError.tr(),

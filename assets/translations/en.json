@@ -78,7 +78,9 @@
     "picker": {
       "camera": "Camera",
       "gallery": "Gallery",
-      "cropperTitle": "Edit"
+      "cropperTitle": "Edit",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right"
     },
     "filter": {
       "districts": "Districts",

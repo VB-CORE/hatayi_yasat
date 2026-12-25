@@ -70,8 +70,8 @@ final class _PhotoTile extends StatelessWidget {
               imageUrl: url,
               fit: BoxFit.cover,
             ),
-            MerchantPhotoFile(:final file) => Image.file(
-              file,
+            MerchantPhotoFile(:final file) => Image.memory(
+              file.bytes,
               fit: BoxFit.cover,
             ),
           },

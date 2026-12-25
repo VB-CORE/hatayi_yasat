@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:lifeclient/core/theme/app_colors.dart';
 import 'package:lifeclient/product/package/image/custom_network_image.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/widget/button/close_icon_button.dart';
 
 /// Bir görseli Hero animasyonuyla tam ekran açar; zoom destekler.
@@ -20,13 +19,13 @@ final class HeroPhotoViewPage extends StatelessWidget {
 
   final Object heroTag;
   final String? imageUrl;
-  final File? imageFile;
+  final PickedPhoto? imageFile;
 
   static Future<void> show(
     BuildContext context, {
     required Object heroTag,
     String? imageUrl,
-    File? imageFile,
+    PickedPhoto? imageFile,
   }) {
     return Navigator.of(context).push(
       PageRouteBuilder<void>(
@@ -58,7 +57,7 @@ final class HeroPhotoViewPage extends StatelessWidget {
                   tag: heroTag,
                   child: InteractiveViewer(
                     child: imageFile != null
-                        ? Image.file(imageFile!)
+                        ? Image.memory(imageFile!.bytes)
                         : CustomNetworkImage(imageUrl: imageUrl),
                   ),
                 ),

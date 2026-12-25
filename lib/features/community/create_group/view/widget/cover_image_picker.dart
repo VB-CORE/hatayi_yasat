@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/theme/app_context_colors.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/constants/app_icon_sizes.dart';
 import 'package:lifeclient/product/utility/constants/app_icons.dart';
 import 'package:lifeclient/product/utility/decorations/custom_radius.dart';
@@ -20,7 +19,7 @@ final class CoverImagePicker extends StatelessWidget {
     super.key,
   });
 
-  final File? imageFile;
+  final PickedPhoto? imageFile;
   final VoidCallback onTap;
 
   @override
@@ -34,7 +33,7 @@ final class CoverImagePicker extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             if (imageFile != null)
-              Image.file(imageFile!, fit: BoxFit.cover)
+              Image.memory(imageFile!.bytes, fit: BoxFit.cover)
             else
               ColoredBox(
                 color: context.general.colorScheme.outline,

@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:lifeclient/product/package/photo_picker/photo_picker_manager.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/mixin/keyboard_utility_mixin.dart';
 import 'package:lifeclient/product/widget/general/dotted/state/general_dotted_photo_add_context.dart';
 import 'package:lifeclient/product/widget/sheet/general_media_sheet.dart';
@@ -16,7 +15,7 @@ final class GeneralDottedPhotoAddProvider extends StatefulWidget {
   });
 
   final Widget child;
-  final ValueChanged<File> onSelected;
+  final ValueChanged<PickedPhoto> onSelected;
 
   @override
   State<GeneralDottedPhotoAddProvider> createState() =>
@@ -25,11 +24,11 @@ final class GeneralDottedPhotoAddProvider extends StatefulWidget {
 
 final class GeneralDottedPhotoAddProviderState
     extends State<GeneralDottedPhotoAddProvider> {
-  final ValueNotifier<File?> _photoFileNotifier = ValueNotifier(null);
-  ValueNotifier<File?> get photoFileNotifier => _photoFileNotifier;
+  final ValueNotifier<PickedPhoto?> _photoFileNotifier = ValueNotifier(null);
+  ValueNotifier<PickedPhoto?> get photoFileNotifier => _photoFileNotifier;
 
   /// Update photo file with [file]
-  void _updatePhoto(File? file) {
+  void _updatePhoto(PickedPhoto? file) {
     if (file == null) return;
     if (file == _photoFileNotifier.value) return;
 

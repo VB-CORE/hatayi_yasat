@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +6,7 @@ import 'package:lifeclient/core/theme/app_colors.dart';
 import 'package:lifeclient/product/init/language/locale_keys.g.dart';
 import 'package:lifeclient/product/package/file_picker/file_extension_enum.dart';
 import 'package:lifeclient/product/package/file_picker/upload_file_v2_mixin.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/decorations/colors_custom.dart';
 import 'package:lifeclient/product/utility/decorations/empty_box.dart';
 import 'package:lifeclient/product/widget/general/index.dart';
@@ -32,14 +31,14 @@ final class UploadFileSection extends StatefulWidget {
   });
 
   final String hintText;
-  final ValueSetter<File> onFilePicked;
+  final ValueSetter<PickedDocument> onFilePicked;
   final List<FileExtensionEnum>? allowedExtension;
 
   /// Locale key of the section label; defaults to the scholarship document key
   final String? label;
 
   /// Called before accepting a picked file; return false to reject it
-  final bool Function(File file)? fileValidator;
+  final bool Function(PickedDocument file)? fileValidator;
 
   @override
   State<UploadFileSection> createState() => UploadFileSectionV2State();
@@ -67,13 +66,13 @@ class UploadFileSectionV2State extends State<UploadFileSection>
             child: Row(
               children: [
                 const EmptyBox.smallWidth(),
-                ValueListenableBuilder<File?>(
+                ValueListenableBuilder<PickedDocument?>(
                   valueListenable: documentFileNotifier,
                   builder: (context, file, _) =>
                       Expanded(
                         child: isFilePicked(file)
                             ? _UploadedFileText(
-                                fileName: getNameOfFile(file!)!,
+                                fileName: file!.name,
                                 onPressed: () => showPdfFilePreview(file),
                               )
                             : _HintText(hintText: widget.hintText),

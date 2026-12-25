@@ -1,22 +1,20 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:kartal/kartal.dart';
 import 'package:lifeclient/product/package/file_picker/default_file_extension.dart';
 import 'package:lifeclient/product/package/file_picker/file_picker_manager.dart';
 import 'package:lifeclient/product/package/file_picker/upload_file_section_v2.dart';
-import 'package:lifeclient/product/widget/dialog/pdf_preview_dialog.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 
 /// UploadFileV2Mixin is a mixin used for
 /// - picking a file using [FilePickerManager]
 /// - notifying ui the picked file using [documentFileNotifier]
 mixin UploadFileMixin on State<UploadFileSection> {
-  final ValueNotifier<File?> _documentFileNotifier = ValueNotifier<File?>(null);
+  final ValueNotifier<PickedDocument?> _documentFileNotifier = ValueNotifier<PickedDocument?>(null);
 
-  ValueNotifier<File?> get documentFileNotifier => _documentFileNotifier;
+  ValueNotifier<PickedDocument?> get documentFileNotifier => _documentFileNotifier;
 
-  bool isFilePicked(File? file) =>
-      file != null && getNameOfFile(file).ext.isNotNullOrNoEmpty;
+  bool isFilePicked(PickedDocument? file) =>
+      file != null && file.name.ext.isNotNullOrNoEmpty;
 
   Future<void> pickFile() async {
     context.general.unfocus();
@@ -32,16 +30,11 @@ mixin UploadFileMixin on State<UploadFileSection> {
     widget.onFilePicked(result);
   }
 
-  set file(File file) {
+  set file(PickedDocument file) {
     _documentFileNotifier.value = file;
   }
 
-  String? getNameOfFile(File file) {
-    final fileName = file.path.split('/').lastOrNull;
-    return fileName;
-  }
-
-  Future<void> showPdfFilePreview(File fileForPreview) async {
-    await PdfPreviewDialog(file: fileForPreview).show(context);
+  Future<void> showPdfFilePreview(PickedDocument fileForPreview) async {
+    await FilePickerManager.platform.preview(context, fileForPreview);
   }
 }

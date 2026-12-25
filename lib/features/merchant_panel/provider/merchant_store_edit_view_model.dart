@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:kartal/kartal.dart';
 import 'package:life_shared/life_shared.dart';
 import 'package:lifeclient/core/dependency/project_dependency_mixin.dart';
 import 'package:lifeclient/features/merchant_panel/provider/merchant_panel_view_model.dart';
 import 'package:lifeclient/features/merchant_panel/provider/merchant_store_edit_state.dart';
 import 'package:lifeclient/features/sub_feature/forms/merchant_application/model/merchant_photo.dart';
+import 'package:lifeclient/product/package/picked_file/picked_file.dart';
 import 'package:lifeclient/product/utility/extension/store_etension.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -29,10 +28,10 @@ final class MerchantStoreEditViewModel extends _$MerchantStoreEditViewModel
     );
   }
 
-  bool isFileSizeValid(File file) =>
-      file.lengthSync() <= FileSizes.medium.toByte;
+  bool isFileSizeValid(PickedPhoto file) =>
+      file.fits(FileSizes.medium);
 
-  void addPhoto(File file) {
+  void addPhoto(PickedPhoto file) {
     if (state.photos.length >= maxPhotoCount) return;
     state = state.copyWith(
       photos: [...state.photos, MerchantPhotoFile(file)],
@@ -40,7 +39,7 @@ final class MerchantStoreEditViewModel extends _$MerchantStoreEditViewModel
     );
   }
 
-  void replacePhoto(int index, File file) {
+  void replacePhoto(int index, PickedPhoto file) {
     if (index >= state.photos.length) {
       addPhoto(file);
       return;
@@ -136,7 +135,7 @@ final class MerchantStoreEditViewModel extends _$MerchantStoreEditViewModel
           images.add(url);
         case MerchantPhotoFile(:final file):
           final result = await storageService.uploadImage(
-            fileBytes: await file.readAsBytes(),
+            fileBytes: file.bytes,
             root: RootStorageName.approvedApplications,
             key: const Uuid().v4(),
           );
