@@ -122,6 +122,24 @@ yakalamaz, review'da bakılır. Bu denetimin **kapsamında da değildi**; mevcut
 | `product/widget/sheet/detail_sheet.dart` | yükseklik × `_maxHeightFactor` |
 | `product/widget/spacer/dynamic_horizontal_spacer.dart` | genişlik × yüzde |
 
+### Liste ızgaraları taşma ölçümü
+
+`home_place_area` ve `favorite_list_builder`, etkinlik ızgarasıyla aynı kalıpta olduğu
+için `GeneralPlaceGridCard` web kapsamında (`WebLayoutScope`), gerçek fontlarla, uzun ad
+ve puan satırıyla (gövde 71px) çizildi. Favori düğmesi kapatıldı; görselin üstünde
+durduğu için yüksekliği etkilemez. **Hiçbiri taşmıyor; `lib/` değiştirilmedi.**
+
+| Kart boyutu | Ana sayfa hücresi (× 0.24) | Favori hücresi (× 0.21) | Taşma |
+|---|---|---|---|
+| 320×568 | 136px | 119px | yok |
+| 390×844 | 203px | 177px | yok |
+| 720×450 | 108px | 95px | yok |
+| 768×552 (1440×600 pencere) | 132px | 116px | yok |
+
+Ana sayfa ızgarası ancak ~370px'in altındaki yükseklikte taşıyor (360px'te 0.6px,
+340px'te 5.4px); favori ızgarası 340px'te hâlâ sığıyor. 720×450'de taşma olmasa da
+görsel alanı yaklaşık 20px'e iniyor ve üzerindeki etiketler sıkışıyor.
+
 ## Bilinen sınır
 
 Etkinlik kartı 320×568 mobil ekranda oran nedeniyle testte 2.6px taşıyor; `group_card`
