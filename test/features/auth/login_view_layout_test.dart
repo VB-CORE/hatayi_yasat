@@ -15,6 +15,7 @@ import 'package:lifeclient/core/theme/app_theme.dart';
 import 'package:lifeclient/features/auth/view/login_view.dart';
 import 'package:lifeclient/product/feature/cache/shared_operation/shared_cache.dart';
 import 'package:lifeclient/product/model/auth/auth_provider.dart';
+import 'package:lifeclient/product/utility/decorations/empty_box.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final class _FakeAuthService extends Fake implements AuthService {
@@ -128,6 +129,28 @@ void main() {
 
       expect(find.text('TOPLULUK'), findsOneWidget);
       expect(tester.takeException(), isNull);
+
+      Finder inView(Type type) => find.descendant(
+        of: find.byType(LoginView),
+        matching: find.byType(type),
+      );
+      final maxScroll = tester
+          .state<ScrollableState>(inView(Scrollable))
+          .position
+          .maxScrollExtent;
+      if (size.height < 600) {
+        expect(maxScroll, greaterThan(0));
+      } else {
+        expect(maxScroll, 0);
+        // Bottom anchored: only the column's trailing box is below the text.
+        final legal = find.text(
+          (translations['auth'] as Map<String, dynamic>)['legal'] as String,
+        );
+        expect(
+          size.height - tester.getRect(legal).bottom,
+          closeTo(tester.getSize(inView(EmptyBox).last).height, 0.5),
+        );
+      }
     });
   }
 }
