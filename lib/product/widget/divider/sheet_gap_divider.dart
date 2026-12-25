@@ -13,7 +13,8 @@ class SheetGapDivider extends StatelessWidget {
       builder: (context, constraints) {
         // Web sheets are narrower than the card, so a screen ratio would
         // shrink the handle to a dot there.
-        final width = WebLayoutScope.isPresent(context)
+        final width =
+            WebLayoutScope.isPresent(context) && constraints.hasBoundedWidth
             ? constraints.maxWidth
             : MediaQuery.sizeOf(context).width;
         return Divider(

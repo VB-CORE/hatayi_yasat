@@ -151,6 +151,20 @@ void main() {
 
       expect(divider.indent, 640 * .4);
     });
+
+    testWidgets('falls back to the screen width when unbounded', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const Row(children: [SheetGapDivider()]),
+        size: _card,
+        web: true,
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(tester.widget<Divider>(find.byType(Divider)).indent, 768 * .4);
+    });
   });
 
   testWidgets('SheetGapDivider lays out inside the select sheet', (
